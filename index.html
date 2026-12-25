@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英语背诵室 · 东北大学博士面试（方正）</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#132f36;--jade:#046e63;--jade-deep:#0f3b3b;--muted:#53696b;
+  --pale:#e6f2ed;--line:#d9e3df;--paper:#fffefa;--bg:#f4f7f5;--gold:#c98a2c;
+}
+body{margin:0;background:var(--bg);font-family:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;color:var(--ink)}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button{border:0;background:none}
+button:focus-visible,audio:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--jade-deep);color:#fff}
+.wrap{max-width:1220px;margin:auto;padding:0 36px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:20px}
+.brand{display:flex;align-items:center;gap:13px;font-weight:700;font-size:21px;letter-spacing:.8px}
+.brand svg{width:35px;color:#a8e3c4;flex-shrink:0}
+.meta{font-size:14px;color:#d7eae4;letter-spacing:.04em;display:flex;align-items:center;gap:14px}
+.badge{background:rgba(168,227,196,.16);color:#b9eed1;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#tabs{display:flex;gap:30px;overflow-x:auto;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{padding:16px 2px 13px;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent;color:var(--muted);font-weight:600;transition:color .15s}
+#tabs button[aria-current=true]{color:var(--jade);border-color:var(--jade)}
+#tabs small{font-weight:400;margin-left:6px;font-variant-numeric:tabular-nums;opacity:.8}
+.modes{display:flex;align-items:center;gap:4px;background:#f0f5f3;padding:3px;border-radius:8px;flex-shrink:0}
+.modes button{padding:6px 11px;border-radius:6px;font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.modes button[aria-pressed=true]{background:#fff;color:var(--jade);box-shadow:0 1px 3px rgba(16,59,59,.1)}
+main.wrap{display:grid;grid-template-columns:278px minmax(0,1fr);gap:32px;padding-top:28px;padding-bottom:56px;align-items:start}
+aside{padding:2px 0;position:sticky;top:70px}
+.sidetitle{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);padding:0 10px 11px}
+#list{max-height:calc(100vh - 140px);overflow:auto;scrollbar-width:thin}
+#list button{display:flex;align-items:baseline;gap:10px;text-align:left;padding:11px 11px;width:100%;line-height:1.45;border-radius:8px;font-size:14px;transition:background .12s}
+#list button[aria-current=true]{color:var(--jade);background:#dceee5;font-weight:700}
+#list button:hover,.move button:hover{background:var(--pale)}
+#list .idx{font-size:12px;color:#708682;font-variant-numeric:tabular-nums;flex-shrink:0}
+#list .ttl{flex:1;min-width:0}
+#list .chk{font-size:12px;color:var(--jade);font-weight:700;flex-shrink:0}
+article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:32px 42px 24px;box-shadow:0 4px 20px rgba(18,52,48,.04);min-width:0}
+.kicker{display:flex;justify-content:space-between;align-items:center;color:var(--jade);font-size:14px;font-weight:600;gap:10px;flex-wrap:wrap}
+.kicker-r{display:flex;align-items:center;gap:12px}
+#seq{color:var(--muted);font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.done-btn{font-size:12.5px;padding:4px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:#fff;transition:all .15s}
+.done-btn[aria-pressed=true]{background:#dff2e9;border-color:#98cfb8;color:var(--jade);font-weight:700}
+h1{font:700 clamp(25px,2.6vw,34px)/1.24 Georgia,"Times New Roman",serif;margin:15px 0 8px;text-wrap:pretty}
+#trans{color:var(--muted);font-size:15.5px;line-height:1.7}
+.cue{margin-top:14px;padding:10px 14px;background:#f6faf7;border-left:3px solid var(--jade);border-radius:0 8px 8px 0;font-size:13.5px;color:#355350;line-height:1.6}
+.cue b{color:var(--jade);margin-right:8px}
+.player{display:flex;flex-direction:column;gap:10px;padding:13px 16px;background:#e8f1ed;border-radius:11px;margin:20px 0 26px}
+.player-top{display:flex;align-items:center;gap:14px}
+.player-lbl{color:var(--jade);white-space:nowrap;font-size:14px;display:flex;align-items:center;gap:7px;font-weight:600}
+.player-lbl svg{width:19px}
+audio{height:40px;width:100%;min-width:0;display:block;accent-color:var(--jade)}
+audio::-webkit-media-controls-panel{background:#e8f1ed}
+.player-ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#3c5a57}
+.speeds{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pill{padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.72);border:1px solid #cadcd4;font-size:12.5px;color:var(--ink);font-weight:600}
+.pill[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:#fff}
+.voice-note{font-size:12px;color:#55726e}
+#bodytxt{margin-bottom:20px}
+.pair{margin:0 0 20px}
+.en{font:20.5px/1.6 Georgia,"Times New Roman",serif;overflow-wrap:anywhere;text-wrap:pretty;transition:filter .18s}
+.w{border-radius:4px;cursor:pointer;transition:background .12s,color .12s}
+.w:hover{background:#dceee5;color:var(--jade-deep)}
+.w.speaking{background:var(--jade);color:#fff}
+.word-bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:10px;background:#103b3b;color:#fff;padding:10px 14px 10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(16,59,59,.28);max-width:calc(100vw - 24px)}
+.word-bar[hidden]{display:none}
+.word-bar .wb-word{font:700 17px/1 Georgia,"Times New Roman",serif;letter-spacing:.2px;margin-right:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw}
+.word-bar .wb-btn{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:#e7f7ef;font-size:12.5px;font-weight:600;white-space:nowrap;transition:background .14s}
+.word-bar .wb-btn:hover{background:rgba(255,255,255,.26)}
+.word-bar .wb-close{padding:3px 7px;border-radius:999px;color:#b4d7cc;font-size:16px;line-height:1}
+.word-bar .wb-close:hover{background:rgba(255,255,255,.15);color:#fff}
+.cn{color:#516467;font-size:15px;line-height:1.85;margin-top:6px;transition:filter .18s}
+body.mask-en .pair .en{filter:blur(7px);user-select:none;cursor:pointer}
+body.mask-en .pair .en:hover,body.mask-en .pair .en.reveal{filter:none;user-select:text}
+body.mask-cn .pair .cn{filter:blur(6px);user-select:none;cursor:pointer}
+body.mask-cn .pair .cn:hover,body.mask-cn .pair .cn.reveal{filter:none;user-select:text}
+.mask-hint{display:none;font-size:12.5px;color:var(--jade);margin:-14px 0 16px}
+body.mask-en .mask-hint,body.mask-cn .mask-hint{display:block}
+.more{border-top:1px solid var(--line);padding-top:18px;margin:4px 0 20px}
+.more b{font-size:13px;color:var(--jade)}
+.more .en{font-size:18px;margin-top:11px}
+.move{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:15px}
+.move button{border-radius:8px;padding:9px 14px;font-weight:600;font-size:14px;color:var(--jade)}
+.move button:disabled{opacity:.33;cursor:default}
+.move button:last-child:enabled{background:#086c60;color:#fff}
+#choose{display:none}
+footer{font-size:12px;color:#637974;line-height:1.85;padding:17px 0 0;text-align:center}
+@media(max-width:860px){
+  .wrap{padding:0 18px}
+  main.wrap{grid-template-columns:1fr;gap:12px;padding-top:16px;padding-bottom:24px}
+  aside{position:static;padding:0;min-width:0}
+  .sidetitle,#list{display:none}
+  #choose{display:block;background:#fff;border:1px solid var(--line);width:100%;height:46px;padding:0 12px;border-radius:9px;font-size:15.5px}
+  article{padding:22px 20px 16px}
+  .brand{font-size:18px;gap:9px}.brand svg{width:29px}
+  header .wrap{min-height:60px}.meta{font-size:12px}.badge{display:none}
+  nav .wrap{flex-direction:column;align-items:stretch;gap:0;padding-bottom:8px}
+  #tabs{justify-content:space-between;gap:8px}
+  #tabs button{font-size:14px;padding:13px 0 10px}
+  .modes{align-self:flex-end;margin-top:6px}
+  .player-lbl{display:none}
+  .en{font-size:19.5px}.cn{font-size:14.5px}
+}
+@media(max-width:480px){
+  .wrap{padding:0 12px}
+  article{padding:20px 15px 14px}
+  h1{font-size:24px}.en{font-size:18.5px}.cn{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" aria-hidden="true">
+        <path d="M3 6q8-3 17 3 9-6 17-3v22q-8-3-17 2-9-5-17-2zM20 9v21M8 15v3m4-6v9m4-6v3m9-1v3m4-7v9m4-7v3"/>
+      </svg>
+      英语背诵室
+    </div>
+    <div class="meta">
+      <span class="badge">神经网络真人感语音</span>
+      <span>东北大学博士面试　/　方正</span>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="选择内容">
+  <div class="wrap">
+    <div id="tabs"></div>
+    <div class="modes" role="group" aria-label="背诵显示模式">
+      <button data-mode="both" aria-pressed="true">中英对照</button>
+      <button data-mode="mask-en" aria-pressed="false">遮英文自测</button>
+      <button data-mode="mask-cn" aria-pressed="false">纯英阅读</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <aside>
+    <div class="sidetitle"><b id="sect"></b><span id="num"></span></div>
+    <div id="list"></div>
+    <select id="choose" aria-label="选择题目"></select>
+  </aside>
+  <div>
+    <article>
+      <div class="kicker">
+        <span id="title"></span>
+        <div class="kicker-r">
+          <button id="doneBtn" class="done-btn" aria-pressed="false">○ 标记已熟背</button>
+          <span id="seq"></span>
+        </div>
+      </div>
+      <h1 lang="en" id="question"></h1>
+      <div id="trans"></div>
+      <div id="cueBox" class="cue" hidden></div>
+      <div class="player">
+        <div class="player-top">
+          <span class="player-lbl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-9v6"/>
+            </svg>
+            英文跟读
+          </span>
+          <audio controls preload="metadata" id="record" aria-label="播放当前英文题目和回答"></audio>
+        </div>
+        <div class="player-ctrl">
+          <div class="speeds" role="group" aria-label="倍速与循环">
+            <span>语速：</span>
+            <button class="pill spd" data-rate="0.8" aria-pressed="false">0.8×</button>
+            <button class="pill spd" data-rate="0.9" aria-pressed="false">0.9×</button>
+            <button class="pill spd" data-rate="1" aria-pressed="true">1.0×</button>
+            <button class="pill spd" data-rate="1.15" aria-pressed="false">1.15×</button>
+            <button class="pill" id="loopBtn" aria-pressed="false" style="margin-left:6px">单题循环：关</button>
+          </div>
+          <span class="voice-note" id="voiceNote">女声提问 → 停顿 → 男声回答 · 点击任意英文单词可单独发音</span>
+        </div>
+      </div>
+      <div class="mask-hint">提示：点击模糊段落可先显示原文，再点击任意英文单词即可单独发音。</div>
+      <section id="bodytxt" aria-label="中英文对照"></section>
+      <div id="extras"></div>
+      <div class="move">
+        <button id="prev">← 上一题</button>
+        <button id="next">下一题 →</button>
+      </div>
+    </article>
+    <footer>
+      在线极速版（按需加载音频，支持电脑 / 平板 / 手机访问）。点击任意英文单词可即时单独发音（支持慢速重听）。语音由 Microsoft Edge Neural TTS 合成。快捷键：← / → 切换题目，空格播放/暂停。
+    </footer>
+  </div>
+</main>
+
+<div id="wordBar" class="word-bar" hidden role="status" aria-live="polite">
+  <span aria-hidden="true">🔊</span>
+  <span class="wb-word" id="wbWord"></span>
+  <button class="wb-btn" id="wbReplay" type="button">重播</button>
+  <button class="wb-btn" id="wbSlow" type="button">慢速</button>
+  <button class="wb-close" id="wbClose" type="button" aria-label="关闭单词发音栏">×</button>
+</div>
+
+<script>
+const data=[{"id": "d01", "g": "日常问答", "t": "自我介绍（含硕士工作）", "q": "Could you introduce yourself?", "cn": "能介绍一下你自己吗？", "cue": "问候与学校 → 病理步态分析 → 模型轻量化后部署在移动端 → 医学影像数据集蒸馏 → 工程实践 → 报考东大读博 → 个人爱好", "lines": [["Good morning, professors. My name is Fang Zheng, and I am from Huainan, Anhui Province. I am currently a master’s student in software engineering at Liaoning University.", "各位老师早上好。我叫方正，来自安徽省淮南市。我目前在辽宁大学攻读软件工程硕士学位。"], ["During my master’s studies, my research has focused on medical AI and efficient deep learning. Specifically, I worked on pathological gait analysis to identify weak lower-limb muscles, and then made the model lightweight and deployed it on mobile devices. I also developed a dataset distillation method for medical images, and took part in a practical gait video analysis project.", "硕士期间，我的研究主要围绕医学人工智能与高效深度学习展开。具体来说，我开展了病理步态分析研究，用于识别可能无力的下肢肌群，并将模型轻量化之后部署在移动端；此外，我还研究了面向医学影像的数据集蒸馏方法，并参与了一项步态视频分析的工程实践项目。"], ["These experiences motivated me to apply for a PhD in computer science at Northeastern University, where I hope to go deeper into medical image dataset distillation. In my free time, I enjoy reading and walking around campus. Thank you, and it is a pleasure to meet you today.", "这些研究经历促使我报考东北大学计算机科学与技术专业的博士，希望能继续深入研究医学影像数据集蒸馏。空闲时我喜欢看书和在校园里散步。谢谢各位老师，今天很高兴见到大家。"]], "alt": [["Could you tell us a little about yourself?", "可以简单说说你自己吗？"], ["Can you give us a short self-introduction?", "能做个简短的自我介绍吗？"], ["Shall we start with a brief introduction?", "我们先从一个简短的自我介绍开始，可以吗？"]]}, {"id": "d02", "g": "日常问答", "t": "平时喜欢做什么", "q": "What do you like to do in your free time?", "cn": "你空闲时喜欢做什么？", "lines": [["In my free time, I enjoy reading and going for walks. On a quiet afternoon, I like to pick up a book and read for a while without looking at my phone. After dinner, I usually take a walk around campus to clear my mind after sitting at my computer all day. Sometimes I walk with a friend, and chatting about our day always helps me feel relaxed and refreshed.", "空闲时我喜欢看书和散步。在安静的下午，我喜欢拿起一本书，不看手机地读一会儿。晚饭后，我通常会在校园里走一走，在坐了一整天电脑前之后让大脑放松一下。有时我会和朋友结伴散步，聊聊这一天的事情，回来后总会觉得轻松又有精神。"]], "alt": [["What are your hobbies?", "你的爱好是什么？"], ["How do you usually spend your free time?", "你平时怎么过空闲时间？"], ["What do you do to relax?", "你平时怎么放松？"]]}, {"id": "d03", "g": "日常问答", "t": "最喜欢吃什么", "q": "What’s your favorite food?", "cn": "你最喜欢吃什么？", "lines": [["My favorite food is Huainan beef soup, a local specialty from my hometown. I like having it with a piece of warm, crispy flatbread. On a cold morning, a bowl of hot, rich soup is the best way to start the day. More than the taste, I love it because it always reminds me of home and my family.", "我最喜欢吃淮南牛肉汤，这是我家乡的特色美食。我喜欢配着刚出炉的热烧饼一起吃。天冷的早晨，喝上一碗热气腾腾的鲜汤，是一天最棒的开始。除了味道好，我喜欢它更是因为它总能让我想起家乡和家人。"]], "alt": [["What do you like to eat most?", "你最爱吃什么？"], ["Is there a dish you really enjoy?", "有没有一道你特别爱吃的菜？"]]}, {"id": "d04", "g": "日常问答", "t": "介绍家乡", "q": "Could you tell us about your hometown?", "cn": "能介绍一下你的家乡吗？", "lines": [["My hometown is Huainan, a city in Anhui Province. It is well known for its beef soup and also has nice natural spots like Bagong Mountain. The pace of life there is comfortable and welcoming. If a friend had just one day to visit, I would recommend starting the morning with a bowl of beef soup and then taking a slow walk up Bagong Mountain. That is a great way to experience local life.", "我的家乡是安徽省淮南市。这里以牛肉汤闻名，也有八公山这样不错的自然风景区，整体生活节奏舒适宜人。如果朋友只有一天时间来玩，我会建议早上先喝一碗牛肉汤，再去八公山慢慢走走，这样就能很好地感受当地的生活气息。"]], "alt": [["Where are you from?", "你是哪里人？"], ["Which city are you from?", "你来自哪个城市？"], ["What’s your hometown like?", "你的家乡是什么样的？"]]}, {"id": "d05", "g": "日常问答", "t": "家乡有什么好吃的", "q": "What food is your hometown known for?", "cn": "你家乡有什么有名的食物？", "lines": [["I would definitely recommend Huainan beef soup. It is a hot, savory soup served with thin slices of beef, glass noodles, and fresh herbs. It pairs wonderfully with a piece of baked flatbread. I like to dip the flatbread into the soup so it soaks up the rich flavor. For anyone visiting Huainan for the first time, it is a must-try breakfast.", "我一定会推荐淮南牛肉汤。这是一碗热腾腾、味道醇厚的鲜汤，里面配有薄牛肉片、粉丝和香菜，配着刚烤好的烧饼特别好吃。我喜欢把烧饼蘸进汤里，让它吸满浓郁的汤汁。对第一次来淮南的游客来说，这是必尝的早餐。"]], "alt": [["What’s a popular local dish in your hometown?", "你家乡有什么受欢迎的本地菜？"], ["What local food should I try in Huainan?", "去淮南应该尝尝什么当地美食？"], ["Can you recommend something to eat in your hometown?", "能推荐一样你家乡的吃的吗？"]]}, {"id": "d06", "g": "日常问答", "t": "家乡有什么景点或建筑", "q": "What can I see in your hometown?", "cn": "去你的家乡可以看什么？", "lines": [["You can visit Bagong Mountain, which is one of the most famous places in Huainan. There you can see White Pagoda Temple and walk through a natural stone forest, which is great for taking photos. If I were showing a friend around, I would plan a relaxed half-day walk. What I like most about the place is that you can enjoy quiet scenery and learn a bit about local history at the same time.", "你可以去八公山，这是淮南最有名的景点之一。在那里可以看到白塔寺，还可以逛一逛天然石林，非常适合拍照。如果带朋友游玩，我会安排一次轻松的半日漫步。我最喜欢的地方在于，既能欣赏安静的风景，又能顺便了解一些当地的历史文化。"]], "alt": [["What places can visitors go to in Huainan?", "游客到淮南可以去哪些地方？"], ["Is there a famous place in your hometown?", "你家乡有名的地方有哪些？"], ["Can you tell me about an interesting building in your hometown?", "能介绍一下家乡一座有意思的建筑吗？"]]}, {"id": "d07", "g": "日常问答", "t": "平时早餐吃什么", "q": "What do you usually have for breakfast?", "cn": "你早餐一般吃什么？", "lines": [["On weekdays, I keep breakfast simple—usually an egg, some bread, and a cup of milk or soy milk. It is quick and nutritious, so I can get to the lab on time without feeling rushed. On weekends, I like to take my time. When I am back home in Huainan, I often go out early for a hot bowl of beef soup.", "工作日我的早餐比较简单，通常是一个鸡蛋、一点面包，再配一杯牛奶或豆浆。这样既快捷又有营养，能让我从容按时到实验室。周末我喜欢慢慢吃；要是回到淮南老家，我常常一大早出门喝一碗热牛肉汤。"]], "alt": [["What do you eat in the morning?", "你早上一般吃什么？"]]}, {"id": "d08", "g": "日常问答", "t": "自己做饭还是出去吃", "q": "Do you prefer cooking at home or eating out?", "cn": "你喜欢自己做饭还是出去吃？", "lines": [["It depends on how busy I am. During the semester, I usually eat at the university dining hall because it is close, affordable, and offers plenty of choices, which saves time for my research. When I am at home during holidays, I enjoy cooking simple dishes myself, such as tomato and egg noodles. Cooking gives me a nice break from staring at a screen.", "这主要看我忙不忙。学期里我一般在学校食堂吃饭，因为离得近、实惠、选择也多，能为科研省下不少时间。假期在家的时候，我喜欢自己做些家常菜，比如西红柿鸡蛋面。做饭能让我暂时离开电脑屏幕，很好地换换脑子。"]], "alt": [["Do you like to cook?", "你喜欢做饭吗？"]]}, {"id": "d09", "g": "日常问答", "t": "周末怎么过", "q": "How do you usually spend your weekends?", "cn": "你周末一般怎么过？", "lines": [["I try to balance rest and preparation on weekends. On Saturday morning, I usually do my laundry and tidy up my desk so I have a clean space. In the afternoon, I might catch up with friends over a meal or take a walk in a nearby park. On Sunday evening, I review what I finished during the week and make a short list of goals for Monday. That helps me start the new week calmly.", "周末我尽量做到劳逸结合。周六上午我一般先洗衣服、整理书桌，让环境清爽一些。下午可能会和朋友约顿饭，或者去附近的公园散散步。星期天晚上，我会回顾这一周的进展，为周一列一个简单的任务清单，这样新的一周开始时会更有条理。"]], "alt": [["What do you normally do on weekends?", "周末你一般做些什么？"]]}, {"id": "d10", "g": "日常问答", "t": "喜欢什么运动", "q": "What do you do to keep fit?", "cn": "你平时做什么运动来保持健康？", "lines": [["My favorite way to stay active is brisk walking, because it is easy to fit into a busy research schedule. After sitting at my computer for a couple of hours, I make a point of standing up and stretching. After dinner, I often take a longer route around campus for about thirty minutes. It keeps me energetic and helps me think more clearly when I get back to work.", "我最喜欢的锻炼方式是快走，因为很容易融入忙碌的科研节奏中。在电脑前坐上两小时后，我会有意识地起身活动拉伸。晚饭后，我常会在校园里绕一条更远的路走上半小时，既能保持精力充沛，也能让回去学习时的思路更清晰。"]], "alt": [["What kind of exercise do you enjoy?", "你喜欢做什么运动？"]]}, {"id": "d11", "g": "日常问答", "t": "喜欢听什么音乐", "q": "What kind of music do you like?", "cn": "你喜欢听什么音乐？", "lines": [["I prefer light, melodic songs with a calm rhythm. I often listen to music while walking across campus or taking the bus. After a long day of reading papers or debugging code, putting on a familiar, peaceful song really helps me unwind and reset my mood.", "我比较喜欢旋律清晰、节奏舒缓的歌曲。在校园里走路或者坐公交车时，我经常会听一听。读了一整天论文或调了一天代码之后，放一首熟悉而安静的歌，能很好地帮我放松下来、调节心情。"]], "alt": [["When do you listen to music?", "你什么时候会听音乐？"]]}, {"id": "d12", "g": "日常问答", "t": "喜欢旅行吗", "q": "Do you like traveling?", "cn": "你喜欢旅行吗？", "lines": [["Yes, I enjoy traveling whenever I have a break. When I visit a new city, I like exploring on foot to see how local people live. I usually start with a local street market or a small neighborhood restaurant rather than crowded tourist spots. I also enjoy taking street photos, because looking back at them reminds me of the small, authentic moments of each trip.", "喜欢，只要有假期我都愿意出去走走。到一个新城市时，我喜欢步行探索，看看当地人的日常生活。相比拥挤的热门景点，我更常从当地集市或街边小店逛起。我也喜欢拍些街景照片，以后翻看时总能回想起每次旅行中那些真实而有趣的小瞬间。"]], "alt": [["What do you like to do when you travel?", "你旅行时喜欢做什么？"]]}, {"id": "d13", "g": "日常问答", "t": "怎么和朋友相处", "q": "What do you usually do with your friends?", "cn": "你和朋友在一起时通常做什么？", "lines": [["We usually get together for a meal—sometimes trying a small restaurant near campus, and other times just eating at the dining hall. My favorite part is taking a slow walk together after dinner. We talk about our recent studies, share funny stories from the week, and encourage each other when work gets stressful.", "我们经常聚在一起吃顿饭，有时去尝尝学校附近的小馆子，有时就在食堂简单吃一顿。我最喜欢的是饭后一起慢慢散步的时间，大家聊聊最近的学习进度，分享一周里发生的趣事，在科研压力大的时候也能互相打打气。"]], "alt": [["How do you spend time with your friends?", "你平时怎么和朋友一起度过闲暇时间？"]]}, {"id": "d14", "g": "日常问答", "t": "最喜欢哪个季节", "q": "What’s your favorite season?", "cn": "你最喜欢哪个季节？", "lines": [["My favorite season is autumn. The air is cool and crisp, which makes it very comfortable to study and spend time outdoors. I especially enjoy walking through campus when the leaves turn golden. On a sunny afternoon, sitting on a quiet bench with a book is one of my favorite ways to relax.", "我最喜欢秋天。秋天的空气凉爽清透，无论学习还是户外活动都很舒服。我特别喜欢树叶变成金黄色时在校园里散步。阳光明媚的下午，带本书找张安静的长椅坐下来读一会儿，是我最喜欢的放松方式之一。"]], "alt": [["Which season do you like best?", "你最喜欢什么季节？"]]}, {"id": "d15", "g": "日常问答", "t": "喜欢看什么书", "q": "What kind of books do you like?", "cn": "你喜欢看什么类型的书？", "lines": [["I like books that explain complex ideas clearly using intuitive examples. Recently, I have been reviewing Computer Networks to strengthen my fundamentals. What I enjoy about it is that I can directly connect the concepts—like protocols and routing—to everyday actions such as opening a web page or sending a message. That makes the knowledge much easier to remember and apply.", "我喜欢能用直观例子把复杂概念讲清楚的书。最近我一直在复习《计算机网络》，用来夯实专业基础。我很喜欢的一点是，可以把书里的协议、路由等概念，直接和打开网页、发消息这些日常操作联系起来，这样理解得更透彻，也更容易记住。"]], "alt": [["What do you usually read?", "你平时看什么？"], ["Have you read any interesting books recently?", "最近看过什么有意思的书吗？"], ["Could you name a book you have read?", "能说一本你看过的书吗？"]]}, {"id": "d16", "g": "日常问答", "t": "这本书讲了什么", "q": "What is the book about?", "cn": "这本书讲了什么？", "lines": [["The book explains how computers communicate and share data across wired and wireless networks. It walks through each network layer, from physical signals to routing and application protocols. For example, when we open a website or send a message to a friend, the book clearly shows what happens step by step between our device and the remote server.", "这本书讲的是计算机如何在有线和无线网络中进行通信与数据传输。它系统介绍了从物理信号到路由转发、再到应用层协议的各个网络层次。比如，当我们打开一个网站或给朋友发消息时，书里清楚地解释了从本地设备到远端服务器之间每一步是如何协同工作的。"]], "alt": [["What’s the main topic of the book?", "这本书主要讲什么？"], ["What does the book cover?", "这本书包含哪些内容？"], ["Could you describe the book in a few words?", "能简单介绍一下这本书吗？"]]}, {"id": "d17", "g": "日常问答", "t": "读完这本书有什么收获", "q": "What did you learn from the book?", "cn": "你从这本书里学到了什么？", "lines": [["I learned that data—like a photo or a message—does not travel all at once; instead, it is split into small packets, forwarded independently by routers, and reassembled at the destination. I also learned why a network can feel slow: delays may come from congestion, packet loss, or slow server response. Understanding these mechanisms helps me think more systematically about computer systems.", "我学到，像照片或消息这样的数据并不是一次性整体传输的，而是被拆分成一个个小数据包，由路由器分别转发，最后在接收端重新组装。我还明白了网络变慢的多种原因，比如网络拥堵、丢包或服务器响应缓慢。理解这些底层机制让我能更系统地思考计算机系统问题。"]], "alt": [["Did you learn anything useful from it?", "你从中学到了什么有用的东西吗？"], ["What did you take away from the book?", "这本书给你带来了什么收获？"], ["What did the book help you understand?", "这本书帮你弄明白了什么？"]]}, {"id": "d18", "g": "日常问答", "t": "平时怎么练英语", "q": "How do you practice English?", "cn": "你平时怎么练习英语？", "lines": [["For spoken English, I follow a three-step routine: first I listen carefully to a natural answer, then I read it aloud to practice rhythm and pronunciation, and finally I put the text away and retell the idea in my own words. Alongside speaking, reading English research papers every week also helps me build academic vocabulary and express technical ideas more clearly.", "练口语时我一般分三步：先认真听一段自然的示范回答，再跟着大声朗读以练习节奏和发音，最后把文本收起来，试着用自己的话复述同样的意思。除了口语练习，每周阅读英文学术论文也帮我积累了专业词汇，让我在表达技术观点时更清晰。"]], "alt": [["How do you improve your spoken English?", "你怎么提高英语口语？"]]}, {"id": "d19", "g": "日常问答", "t": "怎么看 ChatGPT", "q": "What do you think of ChatGPT?", "cn": "你怎么看 ChatGPT？", "lines": [["I think ChatGPT is a very helpful assistant for both research and language learning. In my studies, I use it to break down unfamiliar concepts, polish my English writing, and practice mock interview questions. At the same time, I know large language models can sound confident even when they are wrong. So for any important fact, formula, or code logic, I always double-check against textbooks, original papers, or real experiments.", "我认为 ChatGPT 在科研和语言学习上都是很有用的助手。学习中，我会用它来拆解陌生概念、润色英文表达，以及练习模拟面试问答。但同时我也清楚，大语言模型有时即使出错也说得很像那么回事。因此，对于重要的事实、公式或代码逻辑，我一定会回到教材、原始论文或实际实验中自行核实。"]], "alt": [["What’s your opinion of ChatGPT?", "你对 ChatGPT 有什么看法？"], ["Do you find ChatGPT helpful?", "你觉得 ChatGPT 有用吗？"], ["How do you use ChatGPT in your studies?", "你在学习中怎么用 ChatGPT？"]]}, {"id": "r01", "g": "研究介绍", "t": "硕士研究总览（含三项工作）", "q": "Could you tell us about your research?", "cn": "能介绍一下你的研究吗？", "cue": "总体方向 → ① MyoFormer（步态仿真+关节协同+真实零样本验证）→ ② Lite-MyoNet（知识蒸馏+轻量化+手机端测试）→ ③ SAIL-DM（医学影像类内分组+数据集蒸馏）→ 衔接博士计划", "lines": [["During my master’s studies, I completed three main research works in medical AI and efficient deep learning.", "硕士期间，我围绕医学人工智能与高效深度学习完成了三项主要研究工作。"], ["My first work, MyoFormer, focuses on pathological gait analysis. Because it is very hard to label exactly which leg muscles are weak from clinical videos alone, I used a biomechanical simulator to weaken one muscle group at a time and generate labeled walking sequences. I trained MyoFormer to capture joint coordination across the hips, knees, and ankles as well as left-right asymmetry, and evaluated it directly on real patient gait data.", "第一项工作是 MyoFormer，聚焦病理步态分析。由于仅靠临床视频很难准确标注具体哪个下肢肌群无力，我借助生物力学仿真框架，每次削弱一个肌群来生成带明确标签的步态序列。我训练 MyoFormer 捕捉髋、膝、踝关节的协同运动和左右非对称特征，并在真实患者的步态数据上进行了直接验证。"], ["My second work, Lite-MyoNet, addresses deployment efficiency. Using MyoFormer as the teacher, I designed a lightweight dual-stream student model and transferred both class predictions and spatial-temporal joint relationships through knowledge distillation. I then deployed the compact model on a smartphone to verify its inference speed and memory footprint.", "第二项工作是 Lite-MyoNet，主要解决端侧部署效率问题。我以 MyoFormer 作为教师模型，设计了轻量级双流学生网络，并通过知识蒸馏同时迁移分类输出和关节间的时空关系，随后在手机端部署并实测了推理耗时与内存占用。"], ["My third work, SAIL-DM, studies medical image dataset distillation. Since images of the same disease can still vary widely, I grouped similar images within each class and matched local feature distributions so a tiny synthetic set can preserve intra-class diversity. For my PhD, I plan to extend this line of work to cross-hospital federated distillation and 2D/3D medical image segmentation.", "第三项工作是 SAIL-DM，研究医学影像数据集蒸馏。考虑到同一种疾病的影像仍存在较大差异，我将同类样本按特征分组并分别匹配局部分布，使少量合成图像能够保留类内多样性。博士阶段，我计划将这一方向进一步拓展至跨医院联邦蒸馏以及二维、三维医学图像分割。"]], "alt": [["What did you work on during your master’s studies?", "硕士期间你做了哪些研究？"], ["What were your main research projects?", "你的主要研究项目有哪些？"], ["What is your master’s research about?", "你的硕士研究主要做什么？"]]}, {"id": "r02", "g": "研究介绍", "t": "博士研究计划（三个课题）", "q": "What would you like to study during your PhD?", "cn": "博士期间你想研究什么？", "cue": "总目标：延续医学影像数据集蒸馏 → ① 跨医院联邦蒸馏（保留共性与罕见形态）→ ② 二维病灶分割（图像与掩膜联合蒸馏+边界对齐）→ ③ 三维多模态 MRI 分割（小波分解+跨序列一致）", "lines": [["For my PhD, I plan to continue studying medical image dataset distillation and expand it to three challenging clinical scenarios.", "博士阶段，我计划继续深入研究医学影像数据集蒸馏，并将其拓展到三个更具挑战性的临床场景。"], ["First, in multi-hospital federated learning, different hospitals have different equipment and rare pathology patterns. I want to study how multiple hospitals can collaboratively optimize a shared synthetic dataset—combining parallel updates with local morphological memory—so the distilled set preserves both common tissue structures and rare hospital-specific features without sharing raw patient images.", "第一，在多医院联邦学习场景下，不同医院的设备和罕见病理形态存在差异。我希望研究多家医院如何在不共享原始患者影像的前提下，通过并行更新与本地形态记忆协同优化共享合成集，既保留常见组织结构，又不遗漏少数医院特有的罕见形态。"], ["Second, for 2D medical image segmentation, lesions of the same class can differ greatly in size, count, and boundary shape. I plan to select representative masks by area and contour complexity, use a diffusion model to generate conditioned images, and jointly optimize both synthetic images and masks with boundary alignment.", "第二，在二维医学图像分割中，同一类病灶在大小、数量和边界形状上差异很大。我计划按面积和轮廓复杂度选取代表性掩膜，用扩散模型生成条件影像，并在边界约束下联合优化合成图像和掩膜。"], ["Third, I plan to extend segmentation distillation to 3D multi-modal MRI. Using wavelet decomposition and a shared 3D encoder with modality-specific branches, I want to distill a compact set of synthetic 3D cases that keep the same lesion aligned across different MRI sequences and adjacent slices.", "第三，我计划将分割蒸馏拓展至三维多模态磁共振影像。借助小波分解、共享三维编码器和分模态输出分支，我希望生成少量合成三维病例，使同一病灶在不同磁共振序列和相邻切片间保持良好的空间一致性。"]], "alt": [["Could you introduce your PhD research plan?", "能介绍一下你的博士研究计划吗？"], ["What do you plan to work on during your PhD?", "你打算在博士期间开展哪些研究？"]]}, {"id": "r03", "g": "研究介绍", "t": "MyoFormer：步态模型与仿真数据", "q": "What does MyoFormer do, and why did you use simulated gait data?", "cn": "MyoFormer 做什么？为什么使用仿真步态数据？", "cue": "痛点：视频难标具体肌群 → Generative GaitNet 逐个削弱 32 个下肢肌群 → 三分支捕捉空间协同、左右对称、多尺度特征 → 真实数据零样本验证（需医生最终确认）", "lines": [["In clinical practice, it is difficult to tell from a walking video alone exactly which lower-limb muscle group is weak. To get clean supervision, I used Generative GaitNet to simulate walking while weakening one target muscle group at a time, giving each sequence an exact label.", "在临床中，仅凭一段行走视频很难判断具体是哪个下肢肌群无力。为了获得明确的监督标签，我利用 Generative GaitNet 进行步态仿真，每次只削弱一个目标肌群，从而为每条步态序列提供精确标注。"], ["MyoFormer uses three branches to model spatial coordination across joints, left-right temporal asymmetry, and multi-scale bone motion. We trained it solely on simulated data and tested it directly on real patient gait data. The model suggests which muscle groups may be weak as a reference, while a clinician still makes the final diagnosis.", "MyoFormer 通过三个分支分别建模关节间的空间协同、左右两侧的时序非对称性以及多尺度骨骼运动特征。我们仅用仿真数据训练模型，再直接在真实患者步态数据上进行零样本测试。模型可提示可能无力的候选肌群作为辅助参考，最终诊断仍由临床医生确认。"]], "alt": [["Why did you use simulated gait data?", "为什么使用仿真步态数据？"], ["What does MyoFormer tell you about a person’s gait?", "MyoFormer 能从步态中分析出什么？"]]}, {"id": "r04", "g": "研究介绍", "t": "Lite-MyoNet：轻量化与手机端测试", "q": "Why did you develop Lite-MyoNet, and how did you test it?", "cn": "为什么开发 Lite-MyoNet？你是怎么测试它的？", "cue": "痛点：MyoFormer 算力开销大 → 轻量双流学生网络 + KAN 非线性增强 → 时空拓扑保持知识蒸馏 → 手机端实测分类延迟与内存（坦诚说明输入为已提取骨骼）", "lines": [["MyoFormer achieved good accuracy, but its computation cost was too high for mobile deployment. So I designed Lite-MyoNet, a lightweight dual-stream student network that takes joint coordinates and bone vectors as input and enhances compact convolutions with learnable nonlinear functions.", "MyoFormer 的准确率不错，但计算开销较大，难以直接部署到移动端。因此我设计了 Lite-MyoNet，这是一个轻量级双流学生网络，以关节坐标和骨骼向量为输入，并引入可学习的非线性函数增强轻量卷积的表达能力。"], ["To recover accuracy lost from compression, I used knowledge distillation to align not only class predictions, but also spatial joint relations and frame-to-frame motion changes from the teacher model. On a smartphone, I measured the inference speed and memory usage on pre-extracted skeleton data. I always note that this benchmark covers the classification stage, while extracting joints from raw video takes extra time.", "为了弥补模型压缩带来的性能损失，我通过知识蒸馏同时对齐教师模型的分类输出、关节间空间关系以及相邻帧间的动态变化。随后我在手机上实测了模型对已提取骨骼数据的分类推理速度与内存占用。需要客观说明的是，这项测试针对的是分类推理阶段，从原始视频提取骨骼点还需要额外耗时。"]], "alt": [["How did you make your gait model lighter?", "你是如何对步态模型做轻量化的？"], ["Did you test your model on a real mobile device?", "你在真实手机上测试过模型吗？"]]}, {"id": "r05", "g": "研究介绍", "t": "SAIL-DM：医学影像数据集蒸馏", "q": "What problem does SAIL-DM address, and how does it work?", "cn": "SAIL-DM 解决什么问题？它是如何实现的？", "cue": "痛点：同病异形 + 类别不平衡 → 自适应类内聚类 → 同时匹配簇均值、距离分布与方差 → 梯度冲突投影缩放 → 4 个 MedMNIST 数据集验证", "lines": [["In medical imaging, images from the same disease class can look very different, and some classes have far fewer samples than others. Standard distribution matching only aligns the global average of each class, which easily loses these important sub-patterns.", "在医学影像中，同一疾病类别下的图像可能形态差异很大，而且不同类别的样本量也往往极不平衡。传统的分布匹配方法只对齐整个类别的全局均值，很容易丢失这些关键的局部亚类特征。"], ["In SAIL-DM, I first adaptively decide the number of clusters for each class based on its sample count and synthetic budget, so small classes are not split too thinly. Then I match each cluster’s mean, distance distribution, and feature variance while using gradient projection to reduce conflicts between loss terms. Across four MedMNIST benchmarks, models trained on our synthetic images outperformed strong distribution-matching baselines.", "在 SAIL-DM 中，我首先根据每个类别的样本数和合成预算自适应确定聚类数量，避免小样本类别被切得过碎；随后分别匹配各个簇的特征均值、样本到簇中心的距离分布以及特征方差，并用梯度投影缓解不同损失项之间的冲突。在四个 MedMNIST 数据集上，用我们合成数据训练的模型均优于强分布匹配基线。"]], "alt": [["Could you explain your dataset distillation method in simple words?", "能用简单的话介绍一下你的数据集蒸馏方法吗？"], ["What was the hardest part of your SAIL-DM work?", "SAIL-DM 研究中最难的部分是什么？"]]}, {"id": "r06", "g": "研究介绍", "t": "知识蒸馏 vs 数据集蒸馏", "q": "How is dataset distillation different from knowledge distillation?", "cn": "数据集蒸馏与知识蒸馏有什么区别？", "cue": "知识蒸馏：知识压缩进小模型（输出是模型）→ 数据集蒸馏：信息压缩进小数据集（输出是数据，靠重训新模型评测）→ 自己两项工作恰好各用其一", "lines": [["Although both aim to improve efficiency, they compress information into different things. In knowledge distillation, a compact student model learns from a large teacher model, so the final output is a trained lightweight model.", "虽然两者都旨在提升效率，但压缩信息的载体不同。在知识蒸馏中，轻量级学生模型向大型教师模型学习，最终交付的是一个训练好的小模型。"], ["In dataset distillation, we compress a large dataset into a very small set of synthetic examples, so the output is data rather than a model. We evaluate its quality by training a brand-new model from scratch on those synthetic images and testing it on real unseen data. In my master’s work, I used knowledge distillation for Lite-MyoNet and dataset distillation for SAIL-DM.", "而在数据集蒸馏中，我们把大规模原始数据集浓缩为极少量合成样本，最终交付的是数据而非模型。衡量其好坏的标准，是用这批合成数据从头训练一个全新模型，再在未见过的真实测试集上检验性能。在我硕士期间，Lite-MyoNet 用的是知识蒸馏，SAIL-DM 做的则是数据集蒸馏。"]], "alt": [["Can you compare knowledge distillation and dataset distillation?", "能比较一下知识蒸馏和数据集蒸馏吗？"]]}, {"id": "r07", "g": "研究介绍", "t": "跨医院联邦蒸馏的动机", "q": "Why are you interested in cross-hospital federated dataset distillation?", "cn": "为什么关注跨医院的联邦数据集蒸馏？", "cue": "痛点：隐私不能传原图 + 设备与病种形态差异 → 跨中心易遗漏罕见病理（如不规则腺腔）→ 并行更新+本地记忆+串行补偿 → 未参训医院测试泛化", "lines": [["Hospitals often cannot share raw patient images directly due to privacy rules, yet models trained at a single hospital may drop in accuracy when tested at another because scanners and patient populations differ.", "受隐私法规限制，医院之间通常无法直接共享原始患者影像；而单家医院训练的模型换到另一家医院时，由于扫描设备和患者群体不同，准确率往往会明显下降。"], ["Even within the same disease, one hospital may have rare but clinically important patterns, such as irregular glands, that get washed out by simple averaging. By combining federated learning with dataset distillation, hospitals can share gradients on a small synthetic set instead of raw images, while using local memory to compensate for missing rare morphologies. Then we can test how well a classifier trained on the distilled set generalizes to an unseen hospital.", "即便同属一种疾病，某家医院也可能存在少量但极具临床意义的罕见形态（如不规则腺腔），简单平均很容易把它们淹没。将联邦学习与数据集蒸馏结合，各医院只需共享合成图像的梯度而不暴露原图，再借助本地记忆补齐缺失的罕见形态，最后在未参与训练的独立医院上检验泛化能力。"]], "alt": [["Why do you want to work with data from different hospitals?", "为什么想研究不同医院的数据？"]]}, {"id": "r08", "g": "研究介绍", "t": "工程实践：步态视频透视校正", "q": "What was your role in the gait video analysis project?", "cn": "在步态视频分析工程项目中，你负责什么？", "cue": "与当地派出所合作 → 现场布设地面参考点、测量相机高度与间距 → 透视变换与几何校正 → 解决近大远小，为步幅与身高比对提供尺度参考", "lines": [["I took part in a collaborative gait and physiological feature analysis project with a local police station, where gait cues such as step length, height, and arm swing from surveillance videos are compared as supporting evidence.", "我参与了课题组与当地派出所合作的步态与生理特征识别系统项目，该项目通过比对监控视频中提取的步幅、身高、摆臂幅度等特征，为核实案件事实提供辅助依据。"], ["My main responsibility was on-site calibration and image preprocessing. I placed reference points on the ground, measured the camera height and reference distances, and applied perspective transformation and geometric correction to the video frames. Because the same step looks shorter when a person is farther from the camera, this calibration gave us an accurate physical scale for downstream gait comparison.", "我在项目中主要负责现场标定与视频图像预处理，包括布设地面参考点、测量相机安装高度和参考点间距，并对视频画面进行透视变换与几何校正。由于同一个步幅在离摄像头较远时画面上看起来更短，这项校正为后续步态特征提取与比对提供了准确的物理尺度参考。"]], "alt": [["Could you tell us about an engineering project you participated in?", "能介绍一下你参与过的工程实践项目吗？"]]}, {"id": "r09", "g": "研究介绍", "t": "为什么读博 & 为什么报考东大", "q": "Why do you want to do a PhD at Northeastern University?", "cn": "你为什么想读博士？为什么报考东北大学？", "cue": "硕士科研激发深度探索兴趣 → 希望系统提升独立科研能力 → 认可东北大学计算机学科实力与课题组方向契合 → 脚踏实地做出扎实成果", "lines": [["During my master’s studies, publishing my first papers on gait analysis and working on medical image dataset distillation showed me how rewarding it is to solve real bottlenecks in medical AI. At the same time, I realized that building reliable, data-efficient methods across hospitals and 3D modalities requires deeper theoretical training and sustained research time.", "硕士期间，在步态分析方向发表论文以及开展医学影像数据集蒸馏研究的经历，让我体会到了解决医学人工智能真实痛点的成就感。同时我也意识到，要在跨医院和三维多模态场景下做出可靠的数据高效方法，需要更扎实的理论训练和持续深入的研究时间。"], ["I am applying to Northeastern University because of its strong research foundation in computer science and the close match between the research group’s work and my own background. I hope to grow into an independent researcher here and contribute solid, practical work.", "报考东北大学，是因为这里在计算机学科有着深厚的研究积累，而且课题组的研究方向与我的背景高度契合。我希望能在这里成长为一名能够独立开展科研工作的学者，做出扎实而有价值的研究成果。"]], "alt": [["Why do you want to pursue a PhD?", "你为什么想读博士？"], ["Why did you choose Northeastern University?", "你为什么选择东北大学？"]]}, {"id": "r10", "g": "研究介绍", "t": "科研规划与面对难题的态度", "q": "This research topic is challenging. How do you plan to get started?", "cn": "这个研究方向很有挑战性，你打算如何入手？", "cue": "先与导师充分讨论聚焦问题 → 复现强基线并保证对比公平 → 分析失败案例（如小病灶/罕见形态）→ 从明确小目标逐步迭代验证", "lines": [["I drafted my initial PhD plan from the open problems I encountered during my master’s work, and I would first discuss it closely with my advisor to narrow down the highest-impact research question.", "我的初步博士研究计划源自硕士阶段遇到的未解问题。入学后，我首先会与导师深入讨论，聚焦到最有价值的核心研究问题上。"], ["To tackle a difficult topic without getting lost, I prefer starting with a clean, fair baseline under the exact same data splits and evaluation metrics. Next, I analyze concrete failure cases—for instance, why a distilled set misses tiny lesions or rare hospital patterns—and set small, measurable milestones. Breaking a hard problem into verifiable steps keeps my research steady and grounded.", "面对有难度的课题，我习惯先在完全统一的数据划分和评测标准下搭好干净、公平的基线，然后去剖析具体的失败案例——比如合成数据为什么漏掉了小病灶或罕见医院形态——再据此设定清晰可验证的阶段性目标。把大难题拆成可检验的小步骤，能让科研推进得更稳扎稳打。"]], "alt": [["Did you design the research plan yourself? What would you do first?", "研究计划是你自己定的吗？你打算先做什么？"], ["This topic is difficult. Why do you still want to work on it?", "这个方向很难出成果，你为什么还想做？"]]}, {"id": "e01", "g": "作文与模板", "t": "5G 和物联网如何改变生活", "q": "How do 5G and the Internet of Things change our lives?", "cn": "5G 和物联网怎样改变我们的生活？（约 188 词）", "lines": [["In recent years, the use of 5G and the Internet of Things has become more common in our daily lives. It is changing the way we live and work. In my view, this technology can make life easier in several ways.", "近年来，5G 和物联网的应用在日常生活中越来越普遍。它正在改变我们的生活和工作方式。在我看来，这项技术能从多个方面让生活更方便。"], ["First, it helps people manage their homes more easily. For example, people can turn off the lights with their phones after leaving home. This can save time and make daily tasks easier.", "首先，它能帮助人们更方便地管理自己的家。比如，人们离家后可以用手机关灯。这样可以节省时间，让日常事务更容易处理。"], ["Second, it makes it possible to talk to a doctor from home. This is helpful for people who are busy or who live far from the services they need.", "其次，它让人们能够在家和医生交流。这对平时很忙，或者住得离服务地点比较远的人有帮助。"], ["When we start using a new device or service, it helps to learn how it works. People often learn faster when they try a new tool for a simple task first. Once they feel comfortable with it, they can use it for more important tasks. We should also check what information an app asks for before we agree to share it.", "刚开始使用新的设备或服务时，可以先弄清楚它怎么用。用新工具先做一件简单的事，通常学得更快。用熟了以后，就可以拿它做更重要的事。应用要求我们提供信息时，也应该先看看它要收集什么，再决定是否同意。"], ["In short, this technology can make everyday tasks easier. As people learn to use it well, it can become a useful part of their lives.", "总之，这项技术能让日常事务更容易处理。随着人们逐渐用熟，它可以成为生活中实用的一部分。"]], "template": false}, {"id": "e02", "g": "作文与模板", "t": "手机和电脑有没有坏处", "q": "What problems can smartphones and computers cause?", "cn": "手机和电脑可能带来哪些问题？（约 180 词）", "lines": [["Many people use smartphones and computers every day. These tools help us find information and stay in touch with friends, so it is easy to see why they are popular. I think they are useful, but using them too much can cause problems.", "很多人每天都使用手机和电脑。这些工具能帮助我们查资料、和朋友保持联系，所以它们很受欢迎。我认为它们有用，但用得太多也会带来问题。"], ["First, spending too much time on these tools can make it harder to focus. For example, a student may pick up their phone to check one message and end up watching videos. Once we stop what we are doing, it can take time to get back to it.", "首先，在这些工具上花太多时间，会让人更难集中注意力。比如，一个学生本来只想拿手机看一条消息，结果刷起了视频。手头的事一旦被打断，重新进入状态就要花时间。"], ["Second, if we keep using these tools late at night, we may get less sleep. One simple way to deal with these problems is to decide what we want to do before we start. We can also set a time limit. When the time is up, we can get up, walk around for a few minutes, and rest our eyes.", "其次，如果我们用这些工具用到很晚，睡眠时间可能会变少。一个简单的办法是开始使用前先想好自己要做什么。我们也可以设个时间上限。时间一到，就起来走几分钟，让眼睛休息一下。"], ["Overall, these tools can be helpful when we use them with care. With a few simple habits, we can get our work done and leave more time for rest.", "总的来说，合理使用这些工具，它们就能帮上忙。养成几个简单的习惯，我们可以把手头的事做完，也给自己多留些休息时间。"]], "template": false}, {"id": "e03", "g": "作文与模板", "t": "大学生怎样使用人工智能", "q": "How should college students use AI?", "cn": "大学生应该怎样使用人工智能？（约 186 词）", "lines": [["When it comes to using AI for study, my view is simple. Students can use AI for help and check important information themselves. This is something we can think about at school, at work, or at home.", "说到用人工智能学习，我的看法很简单。学生可以用人工智能帮忙，并自己核对重要信息。在学校、工作中或家里，我们都可以想想这个问题。"], ["For example, a student can ask AI for a hint and then solve the problem on their own. In real life, people often have a lot to do and only a little time. We can start with one thing, try it for a few days, and see how it goes.", "比如，一个学生可以请人工智能给个提示，然后自己把题做出来。平时大家要做的事很多，时间却有限。我们可以选一件事先做，试上几天，看看效果。"], ["If it helps, we can keep doing it. If we run into a problem, we can change what we do and try again. It may help to write down what we tried and what happened. A short note can help us remember what worked when we face the same problem again. We can also ask a friend or a teacher what they would do.", "有用就继续做。遇到问题就调整一下再试。也可以记下自己试过什么、结果怎么样。下次遇到同样的问题时，看一眼记录，就能想起来什么办法管用。我们还可以问问朋友或老师，换成他们会怎么做。"], ["In the end, it helps to ask two simple questions. What do I want to achieve? What can I do today? A clear answer to each question makes it easier to take the first step.", "最后，可以问自己两个简单的问题。我想达到什么目标？今天能做些什么？把这两个问题想清楚，第一步就更容易迈出去。"]], "template": false}, {"id": "e04", "g": "作文与模板", "t": "技术如何改变生活 · 模板", "q": "How does a new technology change our lives?", "cn": "听到“blank one / two…”停顿时，在心里练填对应内容。", "lines": [["In recent years, [ ① _____ ] has become more common in our daily lives. It is changing the way we live and work. In my view, this technology can make life easier in several ways.", "近年来，[①某项技术的应用]在日常生活中越来越普遍。它正在改变我们的生活和工作方式。在我看来，这项技术能从多个方面让生活更方便。"], ["First, it helps people [ ② _____ ]. For example, [ ③ _____ ]. This can save time and make daily tasks easier.", "首先，它能帮助人们[②第一个好处]。比如，[③一句具体的例子]。这样可以节省时间，让日常事务更容易处理。"], ["Second, it makes it possible to [ ④ _____ ]. This is helpful for people who are busy or who live far from the services they need.", "其次，它让人们能够[④第二个好处]。这对平时很忙，或者住得离服务地点比较远的人有帮助。"], ["When we start using a new device or service, it helps to learn how it works. People often learn faster when they try a new tool for a simple task first. Once they feel comfortable with it, they can use it for more important tasks. We should also check what information an app asks for before we agree to share it.", "刚开始使用新的设备或服务时，可以先弄清楚它怎么用。用新工具先做一件简单的事，通常学得更快。用熟了以后，就可以拿它做更重要的事。应用要求我们提供信息时，也应该先看看它要收集什么，再决定是否同意。"], ["In short, this technology can make everyday tasks easier. As people learn to use it well, it can become a useful part of their lives.", "总之，这项技术能让日常事务更容易处理。随着人们逐渐用熟，它可以成为生活中实用的一部分。"]], "template": true}, {"id": "e05", "g": "作文与模板", "t": "科技工具的利弊 · 模板", "q": "What are the drawbacks of using a technology too much?", "cn": "听到“blank one / two…”停顿时，在心里练填对应内容。", "lines": [["Many people use [ ① _____ ] every day. These tools help us [ ② _____ ], so it is easy to see why they are popular. I think they are useful, but using them too much can cause problems.", "很多人每天都使用[①科技工具]。这些工具能帮助我们[②用途]，所以它们很受欢迎。我认为它们有用，但用得太多也会带来问题。"], ["First, spending too much time on these tools can make it harder to focus. For example, [ ③ _____ ]. Once we stop what we are doing, it can take time to get back to it.", "首先，在这些工具上花太多时间，会让人更难集中注意力。比如，[③一句具体的例子]。手头的事一旦被打断，重新进入状态就要花时间。"], ["Second, if we keep using these tools late at night, we may get less sleep. One simple way to deal with these problems is to decide what we want to do before we start. We can also set a time limit. When the time is up, we can get up, walk around for a few minutes, and rest our eyes.", "其次，如果我们用这些工具用到很晚，睡眠时间可能会变少。一个简单的办法是开始使用前先想好自己要做什么。我们也可以设个时间上限。时间一到，就起来走几分钟，让眼睛休息一下。"], ["Overall, these tools can be helpful when we use them with care. With a few simple habits, we can get our work done and leave more time for rest.", "总的来说，合理使用这些工具，它们就能帮上忙。养成几个简单的习惯，我们可以把手头的事做完，也给自己多留些休息时间。"]], "template": true}, {"id": "e06", "g": "作文与模板", "t": "通用议论文 · 模板", "q": "What is your view on this topic?", "cn": "听到“blank one / two…”停顿时，在心里练填对应内容。", "lines": [["When it comes to [ ① _____ ], my view is simple. [ ② _____ ]. This is something we can think about at school, at work, or at home.", "说到[①话题]，我的看法很简单。[②一句话直接回答题目]。在学校、工作中或家里，我们都可以想想这个问题。"], ["For example, [ ③ _____ ]. In real life, people often have a lot to do and only a little time. We can start with one thing, try it for a few days, and see how it goes.", "比如，[③一句话写清谁做了什么，结果怎样]。平时大家要做的事很多，时间却有限。我们可以选一件事先做，试上几天，看看效果。"], ["If it helps, we can keep doing it. If we run into a problem, we can change what we do and try again. It may help to write down what we tried and what happened. A short note can help us remember what worked when we face the same problem again. We can also ask a friend or a teacher what they would do.", "有用就继续做。遇到问题就调整一下再试。也可以记下自己试过什么、结果怎么样。下次遇到同样的问题时，看一眼记录，就能想起来什么办法管用。我们还可以问问朋友或老师，换成他们会怎么做。"], ["In the end, it helps to ask two simple questions. What do I want to achieve? What can I do today? A clear answer to each question makes it easier to take the first step.", "最后，可以问自己两个简单的问题。我想达到什么目标？今天能做些什么？把这两个问题想清楚，第一步就更容易迈出去。"]], "template": true}];
+const wordCues={"2d":[0.03,0.862],"3d":[0.952,0.898],"5g":[1.911,1.148],"a":[3.119,0.69],"about":[3.869,0.898],"academic":[4.827,1.093],"accuracy":[5.98,1.065],"accurate":[7.105,0.912],"achieve":[8.077,0.912],"achieved":[9.049,0.968],"across":[10.077,1.162],"actions":[11.299,1.065],"active":[12.424,0.857],"adaptively":[13.341,1.162],"address":[14.563,1.204],"addresses":[15.827,1.218],"adjacent":[17.105,1.037],"advisor":[18.202,1.009],"affordable":[19.272,1.079],"after":[20.411,0.871],"afternoon":[21.341,0.996],"again":[22.397,0.926],"against":[23.383,1.023],"agree":[24.466,0.884],"ai":[25.411,0.829],"aim":[26.299,0.801],"air":[27.161,0.759],"align":[27.98,0.94],"aligned":[28.98,0.926],"alignment":[29.966,1.037],"aligns":[31.063,1.148],"all":[32.272,0.69],"alone":[33.022,0.912],"alongside":[33.994,1.19],"aloud":[35.244,0.884],"also":[36.188,0.871],"although":[37.119,0.857],"always":[38.036,1.065],"am":[39.161,0.718],"an":[39.938,0.746],"analysis":[41.104,1.182],"analyze":[42.346,1.162],"analyzing":[43.568,1.134],"and":[44.762,0.746],"anhui":[45.568,0.926],"ankles":[46.554,1.037],"another":[47.651,0.884],"answer":[48.596,0.884],"any":[49.54,0.746],"anyone":[50.346,0.912],"anything":[51.318,0.968],"app":[52.346,0.718],"application":[53.123,1.204],"applied":[54.387,0.94],"apply":[55.387,0.871],"applying":[56.318,0.982],"are":[57.36,0.746],"area":[58.165,0.871],"arm":[59.096,0.732],"around":[59.887,0.926],"as":[60.873,0.926],"ask":[61.86,0.857],"asks":[62.776,1.009],"assistant":[63.846,1.134],"asymmetry":[65.04,1.176],"at":[66.276,0.704],"authentic":[67.04,0.968],"autumn":[68.068,0.718],"average":[68.846,0.954],"averaging":[69.86,1.009],"away":[70.929,0.801],"back":[71.79,0.759],"background":[72.61,1.051],"bagong":[73.721,0.954],"baked":[74.735,0.773],"balance":[75.568,1.037],"based":[76.665,0.857],"baseline":[77.582,0.982],"baselines":[78.623,1.246],"be":[79.929,0.662],"because":[81.026,1.001],"become":[82.087,0.871],"beef":[83.018,0.801],"been":[83.879,0.732],"before":[84.67,0.884],"bench":[85.615,0.815],"benchmark":[86.49,0.982],"benchmarks":[87.532,1.093],"best":[88.684,0.884],"between":[89.629,0.912],"biomechanical":[90.601,1.343],"bit":[92.004,0.69],"bone":[92.754,0.829],"book":[93.643,0.676],"books":[94.379,0.857],"both":[95.295,0.884],"bottlenecks":[96.24,1.162],"boundary":[97.462,0.94],"bowl":[98.462,0.815],"branches":[99.337,1.037],"brand-new":[100.434,0.926],"bread":[101.42,0.759],"break":[102.24,0.787],"breakfast":[103.087,1.051],"breaking":[104.198,0.898],"brief":[105.157,0.884],"brisk":[106.101,0.898],"budget":[107.059,0.815],"build":[107.934,0.746],"building":[108.74,0.829],"bus":[109.629,0.94],"busy":[110.629,0.829],"but":[111.518,0.676],"by":[112.254,0.69],"calibration":[113.004,1.134],"calm":[114.198,0.759],"calmly":[115.018,0.843],"camera":[115.92,0.94],"campus":[116.92,0.996],"can":[117.976,0.759],"cannot":[119.172,0.779],"capture":[120.011,0.871],"care":[120.941,0.787],"carefully":[121.789,0.94],"cases":[122.789,1.023],"catch":[123.872,0.884],"cause":[124.816,0.94],"challenging":[125.816,0.954],"change":[126.83,0.912],"changes":[127.803,1.079],"changing":[128.941,0.968],"chatgpt":[129.969,1.954],"chatting":[131.983,0.843],"check":[132.886,0.787],"choices":[133.733,1.051],"choose":[134.844,0.982],"city":[135.886,0.884],"class":[136.83,0.982],"classes":[137.872,1.121],"classification":[139.053,1.412],"classifier":[140.525,1.204],"clean":[141.789,0.815],"clear":[142.664,0.801],"clearly":[143.525,0.871],"clinical":[144.455,0.884],"clinically":[145.4,0.912],"clinician":[146.372,0.94],"close":[147.372,0.996],"closely":[148.428,0.912],"cluster's":[149.4,1.134],"clusters":[150.594,1.148],"code":[151.803,0.746],"cold":[152.608,0.759],"collaborative":[153.428,1.093],"collaboratively":[154.58,1.315],"college":[155.955,0.982],"combining":[156.997,0.954],"come":[158.011,0.759],"comes":[158.83,0.968],"comfortable":[159.858,0.954],"common":[161.23,0.723],"communicate":[162.013,1.051],"compact":[163.124,1.009],"compare":[164.194,0.884],"compared":[165.138,0.968],"comparison":[166.166,1.121],"compensate":[167.347,1.121],"completed":[168.527,0.954],"complex":[169.541,1.148],"complexity":[170.749,1.148],"compress":[171.958,1.093],"compression":[173.111,0.996],"computation":[174.166,1.232],"computer":[175.458,0.982],"computers":[176.499,1.148],"concepts":[177.708,1.218],"concrete":[178.986,1.079],"conditioned":[180.124,0.968],"confident":[181.152,1.009],"conflicts":[182.222,1.19],"congestion":[183.472,1.037],"connect":[184.569,0.871],"continue":[185.499,0.968],"contour":[186.527,0.94],"contribute":[187.527,1.093],"convolutions":[188.68,1.371],"cook":[190.111,0.648],"cooking":[190.819,0.787],"cool":[191.666,0.759],"coordinates":[192.486,1.162],"coordination":[193.708,1.148],"correction":[194.916,0.968],"cost":[195.944,0.871],"could":[196.874,0.676],"count":[197.611,0.787],"couple":[198.458,0.787],"cover":[199.305,0.801],"covers":[200.166,0.954],"crisp":[201.18,0.857],"crispy":[202.097,0.884],"cross-hospital":[203.408,1.154],"crowded":[204.622,0.829],"cues":[205.511,0.968],"cup":[206.539,0.662],"currently":[207.261,0.843],"daily":[208.164,0.759],"data":[208.983,0.732],"data-efficient":[209.775,1.246],"dataset":[211.08,0.996],"day":[212.136,0.634],"days":[212.83,0.898],"deal":[213.789,0.746],"debugging":[214.594,0.968],"decide":[215.622,1.218],"decomposition":[216.9,1.426],"deep":[218.386,0.676],"deeper":[219.122,0.787],"definitely":[219.969,1.023],"delays":[221.052,1.009],"depends":[222.122,1.093],"deployed":[223.275,0.926],"deployment":[224.261,1.023],"describe":[225.344,0.94],"design":[226.344,0.857],"designed":[227.261,0.94],"desk":[228.261,0.815],"destination":[229.136,1.134],"develop":[230.33,0.884],"developing":[231.275,1.023],"device":[232.358,1.065],"devices":[233.483,1.162],"diagnosis":[234.705,1.371],"did":[236.136,0.648],"differ":[236.844,0.829],"different":[237.733,0.884],"difficult":[238.677,0.94],"diffusion":[239.677,1.079],"dining":[240.816,0.815],"dinner":[241.691,0.746],"dip":[242.497,0.676],"directly":[243.594,0.904],"discuss":[244.558,1.148],"disease":[245.766,1.065],"dish":[246.891,0.843],"dishes":[247.794,0.926],"distance":[248.78,1.107],"distances":[249.947,1.148],"distill":[251.155,0.968],"distillation":[252.183,1.176],"distilled":[253.419,0.968],"distribution":[254.447,1.134],"distribution-matching":[255.641,1.551],"distributions":[257.252,1.343],"diversity":[258.655,1.107],"do":[259.822,0.634],"doctor":[260.516,0.857],"does":[261.433,0.871],"doing":[262.363,0.801],"done":[263.225,0.773],"double-check":[264.058,1.023],"down":[265.141,0.773],"downstream":[265.975,1.121],"drafted":[267.155,0.94],"drawbacks":[268.155,1.134],"drop":[269.35,0.787],"dual-stream":[270.197,1.079],"due":[271.336,0.773],"during":[272.169,0.704],"each":[272.933,0.829],"early":[273.822,0.732],"easier":[274.613,0.94],"easily":[275.613,0.926],"easy":[276.6,0.857],"eat":[277.516,0.662],"eating":[278.238,0.732],"efficiency":[279.03,1.246],"efficient":[280.336,0.982],"egg":[281.377,0.704],"encoder":[282.141,0.94],"encountered":[283.141,1.037],"encourage":[284.62,1.057],"end":[285.737,0.759],"energetic":[286.556,1.065],"engineering":[287.681,1.023],"english":[288.764,0.954],"enhances":[289.778,1.162],"enjoy":[291.001,0.857],"equipment":[291.917,1.023],"especially":[293.001,1.148],"evaluate":[294.209,1.134],"evaluated":[295.403,1.176],"evaluation":[296.639,1.301],"even":[298.001,0.704],"evening":[298.764,0.801],"every":[299.626,0.787],"everyday":[300.473,0.954],"evidence":[301.487,1.079],"exact":[302.626,1.037],"exactly":[303.723,1.051],"example":[304.834,1.093],"examples":[305.987,1.204],"exercise":[307.251,1.273],"expand":[308.584,1.009],"experience":[309.653,1.301],"experiences":[311.014,1.412],"experiments":[312.487,1.259],"explain":[313.806,0.982],"explains":[314.848,1.259],"exploring":[316.167,1.051],"express":[317.278,1.259],"extend":[318.598,1.023],"extra":[319.681,0.926],"extracting":[320.667,1.148],"eyes":[321.876,0.926],"face":[322.862,0.954],"fact":[323.876,0.884],"failure":[324.82,0.968],"fair":[325.848,0.884],"familiar":[326.792,1.107],"family":[327.959,0.982],"famous":[329.366,0.973],"fang":[330.399,0.871],"far":[331.33,0.829],"farther":[332.219,0.94],"faster":[333.219,1.051],"favorite":[334.33,0.94],"feature":[335.33,0.912],"features":[336.302,1.065],"federated":[337.427,0.954],"feel":[338.441,0.871],"feeling":[339.372,0.912],"few":[340.344,0.843],"fewer":[341.247,0.857],"final":[342.163,0.884],"finally":[343.108,0.996],"find":[344.163,0.871],"finished":[345.094,0.982],"first":[346.135,0.982],"fit":[347.177,0.746],"flatbread":[347.983,1.023],"flavor":[349.066,0.954],"focus":[350.08,1.065],"focused":[351.205,1.023],"focuses":[352.288,1.148],"follow":[353.497,0.912],"food":[354.469,0.829],"foot":[355.358,0.746],"footprint":[356.163,0.968],"for":[357.191,0.843],"forest":[358.094,1.037],"formula":[359.191,1.023],"forwarded":[360.274,0.94],"foundation":[361.274,1.176],"four":[362.51,0.871],"frame-to-frame":[363.441,1.371],"frames":[364.872,1.079],"free":[366.01,0.815],"fresh":[366.885,1.051],"friend":[367.997,0.843],"friends":[368.899,0.996],"from":[370.32,0.751],"functions":[371.131,1.107],"fundamentals":[372.298,1.218],"funny":[373.576,0.871],"gait":[374.506,0.759],"gaitnet":[375.326,0.968],"gave":[376.353,0.801],"generalizes":[377.214,1.384],"generate":[378.659,0.954],"generative":[379.673,1.009],"geometric":[380.742,1.162],"get":[381.964,0.704],"gets":[382.728,0.898],"getting":[383.687,0.732],"give":[384.478,0.746],"gives":[385.284,0.926],"giving":[386.27,0.773],"glands":[387.103,1.037],"glass":[388.201,1.037],"global":[389.298,0.898],"go":[390.256,0.634],"goals":[390.951,0.996],"goes":[392.006,0.926],"going":[392.992,0.759],"golden":[393.812,0.829],"good":[394.701,0.662],"gradient":[395.423,0.94],"gradients":[396.423,1.107],"great":[397.589,0.829],"greatly":[398.478,0.898],"ground":[399.437,0.926],"grounded":[400.423,0.898],"group":[401.381,0.732],"group's":[402.173,0.884],"grouped":[403.117,0.773],"groups":[403.951,0.912],"grow":[404.923,0.746],"habits":[405.728,1.009],"had":[406.798,0.773],"half-day":[407.631,0.926],"hall":[408.994,0.709],"happened":[409.763,0.829],"happens":[410.652,1.037],"hard":[411.75,0.801],"harder":[412.611,0.773],"hardest":[413.444,0.954],"has":[414.458,0.954],"have":[415.472,0.829],"having":[416.361,0.912],"height":[417.333,0.718],"help":[418.111,0.718],"helpful":[418.888,0.94],"helps":[419.888,0.871],"herbs":[420.819,0.954],"here":[421.833,0.746],"high":[422.638,0.746],"highest-impact":[423.444,1.357],"hint":[424.861,0.69],"hips":[425.611,0.843],"history":[426.513,0.94],"hobbies":[427.513,1.065],"holidays":[428.638,1.134],"home":[429.833,0.801],"homes":[430.694,1.037],"hometown":[431.791,0.996],"hope":[432.847,0.704],"hospital":[433.611,0.968],"hospital-specific":[434.638,1.482],"hospitals":[436.18,1.148],"hot":[437.388,0.746],"hours":[438.194,0.982],"how":[439.236,0.746],"huainan":[440.041,1.023],"i":[441.125,0.69],"idea":[441.875,0.996],"ideas":[442.93,1.176],"identify":[444.166,1.093],"if":[445.319,0.787],"image":[446.166,0.843],"images":[447.069,1.079],"imaging":[448.58,0.876],"important":[449.516,1.037],"improve":[450.613,0.982],"in":[451.655,0.746],"independent":[452.461,1.134],"independently":[453.655,1.218],"inference":[454.933,1.037],"information":[456.03,1.162],"initial":[457.252,0.954],"input":[458.266,0.857],"instance":[459.183,1.121],"instead":[460.363,0.94],"interested":[461.363,1.051],"interesting":[462.474,1.065],"internet":[463.599,0.926],"interview":[464.586,0.815],"into":[465.461,0.857],"intra-class":[466.377,1.273],"introduce":[467.711,1.093],"introduction":[468.863,1.065],"intuitive":[469.988,1.079],"irregular":[471.127,1.051],"is":[472.238,0.801],"it":[473.099,0.621],"its":[473.78,0.759],"joint":[474.599,0.815],"jointly":[475.474,0.898],"joints":[476.433,0.968],"just":[477.461,0.871],"keep":[478.391,0.718],"keeps":[479.169,0.884],"kind":[480.113,0.801],"knees":[480.974,1.051],"know":[482.086,0.704],"knowledge":[482.849,0.982],"known":[483.891,0.898],"lab":[484.849,0.759],"label":[485.669,0.801],"labeled":[486.53,0.787],"language":[487.377,1.093],"large":[488.91,0.946],"late":[489.916,0.759],"laundry":[490.735,0.884],"layer":[491.679,0.815],"learn":[492.554,0.843],"learnable":[493.457,0.871],"learned":[494.388,0.815],"learning":[495.263,0.829],"learns":[496.152,0.898],"leave":[497.11,0.829],"leaves":[497.999,1.023],"leaving":[499.082,0.801],"left-right":[499.943,0.94],"leg":[500.943,0.732],"length":[501.735,0.843],"lesion":[502.638,0.857],"lesions":[503.554,1.107],"less":[504.721,0.954],"liaoning":[505.735,1.023],"life":[506.818,0.926],"light":[507.804,0.718],"lighter":[508.582,0.801],"lights":[509.443,0.982],"lightweight":[510.485,0.996],"like":[511.541,0.759],"limit":[512.36,0.704],"line":[513.124,0.787],"list":[513.971,0.871],"listen":[514.902,0.815],"lite-myonet":[515.777,1.579],"little":[517.416,0.718],"live":[518.193,0.871],"lives":[519.124,1.121],"local":[520.304,0.829],"logic":[521.193,0.954],"long":[522.207,0.829],"longer":[523.096,0.884],"look":[524.041,0.662],"looking":[524.763,0.759],"looks":[525.582,0.843],"loses":[526.864,1.001],"loss":[527.925,0.968],"lost":[528.953,0.968],"lot":[529.981,0.801],"love":[530.842,0.857],"lower-limb":[531.758,0.996],"main":[532.814,0.759],"make":[533.633,0.773],"makes":[534.467,0.94],"manage":[535.467,0.926],"many":[536.453,0.704],"market":[537.217,0.801],"masks":[538.078,1.093],"master's":[539.231,1.107],"match":[540.397,0.912],"matched":[541.37,0.898],"matching":[542.328,0.884],"may":[543.272,0.732],"me":[544.064,0.69],"meal":[544.814,0.815],"mean":[545.689,0.759],"measurable":[546.508,0.982],"measured":[547.55,0.829],"mechanisms":[548.439,1.19],"medical":[549.689,0.854],"medmnist":[550.603,2.193],"meet":[552.856,0.773],"melodic":[553.689,0.926],"memory":[554.675,0.843],"message":[555.578,0.968],"method":[556.606,0.801],"methods":[557.467,1.037],"metrics":[558.564,1.023],"might":[559.647,0.732],"milestones":[560.439,1.343],"milk":[561.842,0.787],"mind":[562.689,0.829],"minutes":[563.578,0.884],"misses":[564.522,0.94],"missing":[565.522,0.801],"mobile":[566.762,0.723],"mock":[567.545,0.801],"modalities":[568.406,1.315],"modality-specific":[569.781,1.732],"model":[571.573,0.787],"models":[572.42,1.009],"moments":[573.49,1.176],"monday":[574.726,0.829],"mood":[575.615,0.773],"more":[576.448,0.801],"morning":[577.309,0.801],"morphological":[578.17,1.273],"morphologies":[579.504,1.329],"most":[580.893,0.94],"motion":[581.893,0.871],"motivated":[582.823,1.009],"mountain":[583.893,0.829],"mri":[584.781,1.357],"much":[586.198,0.829],"multi-hospital":[587.087,1.343],"multi-modal":[588.49,1.482],"multi-scale":[590.031,1.301],"multiple":[591.393,0.94],"muscle":[592.393,0.857],"muscles":[593.309,0.982],"music":[594.351,0.829],"must-try":[595.24,1.023],"my":[596.323,0.676],"myoformer":[597.059,1.162],"myself":[598.281,1.023],"name":[599.365,0.815],"narrow":[600.24,0.871],"natural":[601.17,0.968],"near":[602.198,0.815],"nearby":[603.073,0.926],"need":[604.059,0.746],"neighborhood":[604.865,0.954],"network":[605.879,0.912],"networks":[606.851,1.009],"new":[607.92,0.718],"next":[609.084,0.834],"nice":[609.978,1.009],"night":[611.048,0.746],"nonlinear":[611.853,1.023],"noodles":[612.937,0.954],"normally":[613.951,0.968],"northeastern":[614.978,1.301],"not":[616.34,0.787],"note":[617.187,0.801],"number":[618.048,0.815],"nutritious":[618.923,1.232],"of":[620.215,0.815],"off":[621.09,0.815],"offers":[621.965,1.051],"often":[623.076,0.815],"on":[623.951,0.718],"on-site":[624.728,0.968],"once":[625.756,0.968],"one":[626.784,0.815],"only":[627.659,0.787],"open":[628.506,0.746],"opening":[629.312,0.829],"opinion":[630.201,0.926],"optimize":[631.187,1.204],"or":[632.451,0.746],"original":[633.256,0.996],"other":[634.312,0.732],"others":[635.103,0.94],"our":[636.103,0.746],"out":[636.909,0.718],"outdoors":[637.687,1.148],"outperformed":[638.895,1.134],"output":[640.09,0.871],"over":[641.02,0.815],"overall":[641.895,0.968],"own":[642.923,0.801],"pace":[643.784,0.801],"packet":[644.645,0.801],"packets":[645.506,1.023],"page":[646.59,0.898],"pagoda":[647.926,0.89],"pairs":[648.876,0.954],"papers":[649.89,0.982],"parallel":[650.932,1.065],"park":[652.057,0.759],"part":[652.876,0.759],"participated":[653.695,1.246],"pathological":[655.001,1.343],"pathology":[656.404,1.218],"patient":[657.682,0.871],"patterns":[658.612,1.023],"peaceful":[659.695,0.884],"people":[660.64,0.801],"person":[661.501,0.815],"person's":[662.376,1.023],"perspective":[663.459,1.065],"phd":[664.584,1.426],"phone":[666.07,0.871],"phones":[667.001,1.037],"photo":[668.098,0.884],"photos":[669.043,1.134],"physical":[670.237,0.968],"physiological":[671.265,1.454],"pick":[672.779,0.648],"piece":[673.487,0.871],"place":[674.418,0.94],"placed":[675.418,0.954],"places":[676.432,1.037],"plan":[677.529,0.746],"pleasure":[678.334,0.857],"plenty":[679.251,0.746],"point":[680.057,0.732],"points":[680.848,0.898],"police":[681.807,0.982],"polish":[682.848,0.982],"popular":[683.89,0.982],"populations":[684.932,1.301],"possible":[686.293,0.926],"practical":[687.279,0.954],"practice":[688.293,1.065],"pre-extracted":[689.792,1.196],"predictions":[691.048,1.148],"prefer":[692.256,0.898],"preparation":[693.214,1.134],"preprocessing":[694.409,1.357],"preserve":[695.825,0.968],"preserves":[696.853,1.19],"privacy":[698.103,1.009],"problem":[699.173,0.871],"problems":[700.103,1.093],"professors":[701.256,1.246],"project":[702.561,0.968],"projection":[703.589,1.065],"projects":[704.714,1.121],"pronunciation":[705.895,1.287],"protocols":[707.242,1.134],"province":[708.436,1.037],"publishing":[709.534,0.926],"pursue":[710.52,0.815],"put":[711.395,0.676],"putting":[712.131,0.759],"quality":[712.95,0.996],"question":[714.006,0.954],"questions":[715.02,1.162],"quick":[716.242,0.732],"quiet":[717.034,0.884],"rare":[717.978,0.759],"rather":[718.798,0.871],"raw":[719.728,0.704],"read":[720.492,0.759],"reading":[721.311,0.787],"real":[722.159,0.857],"realized":[723.075,1.093],"really":[724.228,0.801],"reassembled":[725.089,1.148],"recent":[726.298,0.815],"recently":[727.173,1.037],"recommend":[728.27,0.912],"recover":[729.242,0.954],"reduce":[730.256,1.023],"reference":[731.706,0.987],"refreshed":[732.753,1.093],"relations":[733.906,1.148],"relationships":[735.114,1.384],"relax":[736.559,1.065],"relaxed":[737.684,1.079],"reliable":[738.823,1.037],"remember":[739.92,0.94],"reminds":[740.92,1.107],"remote":[742.087,0.815],"representative":[742.962,1.218],"requires":[744.239,1.218],"research":[745.517,1.023],"researcher":[746.6,1.051],"reset":[747.712,0.954],"response":[748.725,1.121],"responsibility":[749.906,1.384],"rest":[751.35,0.898],"restaurant":[752.309,1.023],"retell":[753.392,0.912],"review":[754.364,0.829],"reviewing":[755.253,0.871],"rewarding":[756.184,0.926],"rhythm":[757.17,0.746],"rich":[757.975,0.787],"role":[758.823,0.815],"route":[759.698,0.787],"routers":[760.545,0.954],"routine":[761.559,0.898],"routing":[762.517,0.829],"rules":[763.406,0.982],"run":[764.448,0.815],"rushed":[765.323,0.871],"sail-dm":[766.253,1.398],"same":[767.712,0.857],"sample":[768.628,0.884],"samples":[769.573,1.093],"saturday":[770.725,1.037],"save":[771.823,0.912],"saves":[772.795,0.996],"savory":[774.22,0.918],"scale":[775.198,0.898],"scanners":[776.156,1.107],"scenarios":[777.323,1.246],"scenery":[778.628,0.94],"schedule":[779.628,0.94],"school":[780.628,0.898],"science":[781.587,1.093],"scratch":[782.739,1.009],"screen":[783.809,0.926],"season":[784.795,0.954],"second":[785.809,0.884],"see":[786.753,0.787],"segmentation":[787.601,1.246],"select":[788.906,0.94],"self-introduction":[789.906,1.398],"semester":[791.364,1.107],"send":[792.531,0.843],"sending":[793.434,0.898],"sequence":[794.392,1.148],"sequences":[795.601,1.232],"served":[796.892,0.94],"server":[797.892,0.912],"service":[798.864,1.023],"services":[799.948,1.162],"set":[801.17,0.787],"several":[802.017,0.94],"shall":[803.017,0.884],"shape":[803.962,0.801],"share":[804.823,0.857],"shared":[805.739,0.843],"sharing":[806.642,0.94],"short":[807.642,0.857],"shorter":[808.559,0.898],"should":[809.517,0.746],"showed":[810.323,0.787],"showing":[811.17,0.926],"shows":[812.156,1.037],"signals":[813.253,1.037],"similar":[814.351,0.926],"simple":[815.702,0.807],"simulate":[816.569,1.037],"simulated":[817.666,1.037],"simulator":[818.763,1.065],"since":[819.888,1.009],"single":[820.958,0.829],"sitting":[821.846,0.857],"size":[822.763,0.996],"skeleton":[823.819,0.968],"sleep":[824.846,0.843],"slices":[825.749,1.176],"slow":[826.985,0.857],"small":[827.902,0.857],"smartphone":[828.819,1.426],"smartphones":[830.305,1.273],"so":[831.638,0.773],"soaks":[832.471,0.94],"software":[833.471,1.065],"solely":[834.596,0.968],"solid":[835.624,0.898],"solve":[836.583,0.912],"some":[837.555,0.829],"something":[838.444,0.912],"sometimes":[839.416,1.218],"song":[840.694,0.857],"songs":[841.61,1.079],"sound":[842.749,0.843],"soup":[843.652,0.759],"soy":[844.471,0.773],"space":[845.305,1.037],"spatial":[846.402,1.009],"spatial-temporal":[847.471,1.44],"speaking":[848.971,0.912],"specialty":[849.944,1.121],"speed":[851.124,0.857],"spend":[852.041,0.884],"spending":[852.985,0.912],"split":[853.958,0.829],"splits":[854.846,1.009],"spoken":[855.916,0.912],"spots":[857.256,0.946],"stage":[858.262,1.037],"standard":[859.359,0.94],"standing":[860.359,0.996],"staring":[861.414,0.884],"start":[862.359,0.857],"started":[863.275,0.871],"starting":[864.206,0.898],"station":[865.164,1.009],"stay":[866.234,0.815],"steady":[867.109,0.829],"step":[867.998,0.801],"steps":[868.859,0.982],"still":[869.9,0.884],"stone":[870.845,0.912],"stop":[871.817,0.857],"stories":[872.734,1.037],"street":[873.831,0.884],"strengthen":[874.775,0.968],"stressful":[875.803,0.996],"stretching":[876.859,0.94],"strong":[877.859,0.954],"structures":[878.873,1.148],"student":[880.081,0.912],"students":[881.053,1.107],"studies":[882.22,1.009],"study":[883.289,0.857],"studying":[884.206,0.94],"sub-patterns":[885.206,1.204],"such":[886.47,0.871],"suggests":[887.4,1.162],"sunday":[888.623,0.871],"sunny":[889.553,0.871],"supervision":[890.484,1.134],"supporting":[891.678,1.009],"surveillance":[892.748,1.259],"sustained":[894.067,1.037],"swing":[895.164,0.898],"synthetic":[896.123,1.134],"systematically":[897.317,1.246],"systems":[899.002,1.14],"tackle":[900.202,0.829],"take":[901.091,0.732],"takes":[901.883,0.898],"taking":[902.841,0.843],"talk":[903.744,0.759],"target":[904.563,0.843],"task":[905.466,0.871],"tasks":[906.396,1.079],"taste":[907.535,0.898],"teacher":[908.494,0.843],"technical":[909.396,0.982],"technology":[910.438,1.162],"tell":[911.66,0.759],"temple":[912.48,0.843],"temporal":[913.383,0.829],"terms":[914.271,0.982],"test":[915.313,0.871],"tested":[916.244,0.857],"testing":[917.16,0.871],"text":[918.091,0.884],"textbooks":[919.035,1.121],"than":[920.216,0.815],"thank":[921.091,0.815],"that":[921.966,0.732],"the":[922.758,0.662],"their":[923.48,0.787],"them":[924.327,0.634],"themselves":[925.021,1.218],"then":[926.299,0.773],"theoretical":[927.133,1.148],"there":[928.341,0.815],"these":[929.216,0.968],"they":[930.244,0.648],"thin":[930.952,0.759],"thing":[931.771,0.801],"things":[932.633,0.996],"think":[933.688,0.815],"thinly":[934.563,0.898],"third":[935.521,0.773],"thirty":[936.716,0.807],"this":[937.583,0.857],"those":[938.499,1.009],"three":[939.569,0.815],"three-step":[940.444,1.176],"through":[941.68,0.829],"tidy":[942.569,0.787],"time":[943.416,0.787],"times":[944.263,1.023],"tiny":[945.347,0.732],"tissue":[946.138,0.801],"to":[946.999,0.676],"today":[947.735,0.773],"together":[948.569,0.926],"tomato":[949.555,0.954],"too":[950.569,0.704],"took":[951.333,0.662],"tool":[952.055,0.773],"tools":[952.888,1.009],"topic":[953.958,0.898],"touch":[954.916,0.857],"tourist":[955.833,0.982],"trained":[956.874,0.815],"training":[957.749,0.871],"transferred":[958.68,1.079],"transformation":[959.819,1.329],"travel":[961.208,0.912],"traveling":[962.18,0.94],"tried":[963.18,0.815],"trip":[964.055,0.746],"try":[964.86,0.773],"trying":[965.694,0.884],"turn":[966.638,0.815],"two":[967.513,0.704],"under":[968.277,0.732],"understand":[969.069,1.121],"understanding":[970.249,1.148],"unfamiliar":[971.458,1.148],"university":[972.666,1.204],"unseen":[973.93,0.968],"unwind":[975.318,0.987],"up":[976.365,0.648],"updates":[977.074,0.996],"us":[978.129,0.898],"usage":[979.087,1.023],"use":[980.171,0.884],"used":[981.115,0.912],"useful":[982.087,0.94],"uses":[983.087,0.996],"using":[984.143,0.884],"usually":[985.087,1.023],"variance":[986.171,1.107],"vary":[987.337,0.884],"vectors":[988.282,1.037],"verifiable":[989.379,1.218],"verify":[990.657,1.037],"very":[991.754,0.829],"video":[992.643,0.857],"videos":[993.56,1.148],"view":[994.768,0.773],"visit":[995.601,0.829],"visiting":[996.49,0.982],"visitors":[997.532,1.162],"vocabulary":[998.754,1.273],"walk":[1000.087,0.801],"walking":[1000.949,0.857],"walks":[1001.865,0.982],"want":[1002.907,0.815],"warm":[1003.782,0.829],"was":[1004.671,0.926],"washed":[1005.657,0.94],"watching":[1006.657,0.912],"wavelet":[1007.629,0.912],"way":[1008.601,0.69],"ways":[1009.351,0.968],"we":[1010.379,0.718],"weak":[1011.157,0.69],"weaken":[1011.907,0.773],"weakening":[1012.74,0.857],"web":[1013.657,0.718],"website":[1014.808,0.946],"week":[1015.814,0.746],"weekdays":[1016.619,1.107],"weekends":[1017.786,1.079],"welcoming":[1018.925,0.912],"well":[1019.897,0.829],"were":[1020.786,0.815],"what":[1021.661,0.718],"what's":[1022.439,0.871],"when":[1023.369,0.843],"whenever":[1024.272,0.898],"where":[1025.23,0.829],"which":[1026.119,0.773],"while":[1026.952,0.871],"white":[1027.883,0.718],"who":[1028.661,0.718],"why":[1029.439,0.704],"widely":[1030.202,0.968],"wired":[1031.23,0.884],"wireless":[1032.175,1.121],"with":[1033.355,0.746],"within":[1034.161,0.857],"without":[1035.077,0.884],"wonderfully":[1036.022,1.065],"words":[1037.147,0.926],"work":[1038.133,0.746],"worked":[1038.939,0.759],"working":[1039.758,0.801],"works":[1040.619,0.871],"would":[1041.55,0.676],"write":[1042.286,0.746],"writing":[1043.091,0.829],"wrong":[1043.98,0.815],"years":[1044.855,0.968],"yes":[1045.883,0.94],"yet":[1046.883,0.718],"you":[1047.661,0.676],"your":[1048.397,0.718],"yourself":[1049.175,0.996],"zheng":[1050.23,0.829],"developed":[1051.49,0.959],"made":[1052.509,0.759],"specifically":[1053.329,1.246]};
+const WORD_SPRITE_URL='audio/word_sprite.mp3';
+
+const el=id=>document.getElementById(id);
+const player=el('record');
+const groups=[...new Set(data.map(x=>x.g))];
+const pad=n=>String(n).padStart(2,'0');
+const STORE_KEY='neu_phd_english_done_v2';
+let doneSet=new Set();
+try{doneSet=new Set(JSON.parse(localStorage.getItem(STORE_KEY)||'[]'))}catch(e){}
+function saveDone(){try{localStorage.setItem(STORE_KEY,JSON.stringify([...doneSet]))}catch(e){}}
+
+let group=groups[0], current=0, items=[], playbackRate=1.0;
+
+function create(tag,txt,cls){
+  const a=document.createElement(tag);
+  if(txt!==undefined)a.textContent=txt;
+  if(cls)a.className=cls;
+  return a;
+}
+const WORD_RE=/[A-Za-z0-9]+(?:[-'’][A-Za-z0-9]+)*/g;
+function fillWords(container,text){
+  container.replaceChildren();
+  let last=0, m;
+  WORD_RE.lastIndex=0;
+  while((m=WORD_RE.exec(text))!==null){
+    if(m.index>last)container.append(document.createTextNode(text.slice(last,m.index)));
+    const raw=m[0];
+    const key=raw.replace(/[’‘]/g,"'").toLowerCase();
+    const sp=document.createElement('span');
+    sp.className='w';
+    sp.dataset.w=key;
+    sp.textContent=raw;
+    sp.title='点击发音：'+raw;
+    container.append(sp);
+    last=m.index+raw.length;
+  }
+  if(last<text.length)container.append(document.createTextNode(text.slice(last)));
+}
+function pair(box,r,cls='pair'){
+  const line=create('div','',cls);
+  const eng=create('div','','en'); eng.lang='en';
+  fillWords(eng,r[0]);
+  const cn=create('div',r[1],'cn');
+  eng.onclick=e=>{
+    if(document.body.classList.contains('mask-en')&&!eng.classList.contains('reveal')){
+      eng.classList.add('reveal');
+      return;
+    }
+    const w=e.target.closest('.w');
+    if(w){e.stopPropagation();speakWord(w.dataset.w,w.textContent,1.0,w);}
+  };
+  cn.onclick=()=>cn.classList.toggle('reveal');
+  line.append(eng,cn);
+  box.append(line);
+}
+
+// Offline Neural TTS word-sprite player (Web Audio API primary + <audio> Blob fallback + speechSynthesis fallback)
+let audioCtx=null, wordBuf=null, wordBufPromise=null, curWordSrc=null, curWordSpan=null, curWordTimer=null;
+let fallbackAudio=null, lastWordKey='', lastWordText='';
+
+function ensureWordBuffer(){
+  if(wordBuf)return Promise.resolve(wordBuf);
+  if(wordBufPromise)return wordBufPromise;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return Promise.resolve(null);
+  audioCtx=new AC();
+  wordBufPromise=fetch(WORD_SPRITE_URL)
+    .then(r=>{if(!r.ok)throw new Error('fetch failed');return r.arrayBuffer();})
+    .then(ab=>audioCtx.decodeAudioData(ab))
+    .then(buf=>{wordBuf=buf;return buf;})
+    .catch(()=>{wordBufPromise=null;return null;});
+  return wordBufPromise;
+}
+function stopWordAudio(){
+  if(curWordSrc){try{curWordSrc.stop()}catch(e){} curWordSrc=null;}
+  if(fallbackAudio){try{fallbackAudio.pause()}catch(e){}}
+  if(curWordTimer){clearTimeout(curWordTimer);curWordTimer=null;}
+  if(curWordSpan){curWordSpan.classList.remove('speaking');curWordSpan=null;}
+}
+async function speakWord(key,displayText,rate=1.0,spanEl=null){
+  if(!key)return;
+  if(!player.paused)player.pause();
+  stopWordAudio();
+  lastWordKey=key;
+  lastWordText=displayText||key;
+  el('wbWord').textContent=lastWordText;
+  el('wordBar').hidden=false;
+  if(spanEl){spanEl.classList.add('speaking');curWordSpan=spanEl;}
+
+  const cue=wordCues[key];
+  if(cue){
+    const [startS,durS]=cue;
+    const buf=await ensureWordBuffer();
+    if(buf&&audioCtx){
+      if(audioCtx.state==='suspended'){try{await audioCtx.resume()}catch(e){}}
+      const src=audioCtx.createBufferSource();
+      src.buffer=buf;
+      src.playbackRate.value=rate;
+      src.connect(audioCtx.destination);
+      curWordSrc=src;
+      const playMs=Math.ceil((durS/rate)*1000)+60;
+      src.onended=()=>{
+        if(curWordSrc===src)curWordSrc=null;
+        if(curWordSpan===spanEl&&spanEl){spanEl.classList.remove('speaking');curWordSpan=null;}
+      };
+      src.start(0,startS,durS);
+      curWordTimer=setTimeout(()=>{
+        if(curWordSpan===spanEl&&spanEl){spanEl.classList.remove('speaking');curWordSpan=null;}
+      },playMs);
+      return;
+    }
+    // Fallback to <audio> element with Blob URL
+    try{
+      if(!fallbackAudio){
+        fallbackAudio=new Audio(WORD_SPRITE_URL);
+      }
+      fallbackAudio.currentTime=startS;
+      fallbackAudio.playbackRate=rate;
+      await fallbackAudio.play();
+      curWordTimer=setTimeout(()=>{
+        fallbackAudio.pause();
+        if(curWordSpan===spanEl&&spanEl){spanEl.classList.remove('speaking');curWordSpan=null;}
+      },Math.ceil((durS/rate)*1000));
+      return;
+    }catch(e){}
+  }
+  // Last-resort fallback to browser speechSynthesis
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(lastWordText);
+    u.lang='en-US'; u.rate=rate;
+    u.onend=()=>{if(curWordSpan===spanEl&&spanEl){spanEl.classList.remove('speaking');curWordSpan=null;}};
+    window.speechSynthesis.speak(u);
+  }
+}
+function renderSidebar(){
+  const doneInGroup=items.filter(x=>doneSet.has(x.id)).length;
+  const unit=group==='作文与模板'?' 篇':' 题';
+  el('num').textContent=`${doneInGroup}/${items.length}${unit}`;
+  Array.from(el('list').children).forEach((b,n)=>{
+    b.setAttribute('aria-current',n===current);
+    const chk=b.querySelector('.chk');
+    chk.textContent=doneSet.has(items[n].id)?'✓':'';
+  });
+}
+function show(i,scroll=true){
+  current=i;
+  const x=items[i], isEssay=group==='作文与模板';
+  el('title').textContent=x.t;
+  el('seq').textContent=pad(i+1)+' / '+pad(items.length);
+  fillWords(el('question'),x.q);
+  el('trans').textContent=x.cn;
+
+  const cueBox=el('cueBox');
+  if(x.cue){
+    cueBox.hidden=false;
+    cueBox.replaceChildren(create('b','记忆线索'),document.createTextNode(x.cue));
+  }else{
+    cueBox.hidden=true;
+  }
+
+  const isDone=doneSet.has(x.id);
+  el('doneBtn').setAttribute('aria-pressed',isDone);
+  el('doneBtn').textContent=isDone?'✓ 已熟背':'○ 标记已熟背';
+
+  el('voiceNote').textContent=isEssay?'男声朗读范文 / 模板 · 点击任意英文单词可单独发音':'女声提问 → 停顿 → 男声回答 · 点击任意英文单词可单独发音';
+
+  player.pause();
+  player.src='audio/'+x.id+'.mp3';
+  player.load();
+  player.playbackRate=playbackRate;
+
+  el('bodytxt').replaceChildren();
+  for(const p of x.lines)pair(el('bodytxt'),p);
+
+  el('extras').replaceChildren();
+  if(x.alt){
+    const box=create('section','','more');
+    box.append(create('b','同一题的其他常见问法'));
+    for(const a of x.alt)pair(box,a,'alt');
+    el('extras').append(box);
+  }
+
+  el('choose').value=String(i);
+  renderSidebar();
+  el('prev').disabled=i===0;
+  el('next').disabled=i===items.length-1;
+  el('prev').textContent=isEssay?'← 上一篇':'← 上一题';
+  el('next').textContent=isEssay?'下一篇 →':'下一题 →';
+  if(scroll)window.scrollTo({top:0,behavior:'instant'});
+}
+function openGroup(key,at=0){
+  group=key;
+  items=data.filter(x=>x.g===key);
+  el('list').replaceChildren();
+  el('choose').replaceChildren();
+  el('sect').textContent=group;
+  items.forEach((x,i)=>{
+    const b=create('button','');
+    b.append(create('span',pad(i+1),'idx'),create('span',x.t,'ttl'),create('span','','chk'));
+    b.onclick=()=>show(i);
+    el('list').append(b);
+    el('choose').add(new Option(pad(i+1)+'　'+x.t,i));
+  });
+  Array.from(el('tabs').children).forEach((b,i)=>b.setAttribute('aria-current',key===groups[i]));
+  el('list').scrollTop=0;
+  show(at,false);
+}
+
+groups.forEach(g=>{
+  const b=create('button',g);
+  b.append(create('small',data.filter(x=>x.g===g).length));
+  b.onclick=()=>openGroup(g,0);
+  el('tabs').append(b);
+});
+
+el('choose').onchange=e=>show(Number(e.target.value));
+el('prev').onclick=()=>show(current-1);
+el('next').onclick=()=>show(current+1);
+
+el('doneBtn').onclick=()=>{
+  const id=items[current].id;
+  if(doneSet.has(id))doneSet.delete(id); else doneSet.add(id);
+  saveDone();
+  const isDone=doneSet.has(id);
+  el('doneBtn').setAttribute('aria-pressed',isDone);
+  el('doneBtn').textContent=isDone?'✓ 已熟背':'○ 标记已熟背';
+  renderSidebar();
+};
+
+document.querySelectorAll('.spd').forEach(btn=>{
+  btn.onclick=()=>{
+    playbackRate=Number(btn.dataset.rate);
+    player.playbackRate=playbackRate;
+    document.querySelectorAll('.spd').forEach(x=>x.setAttribute('aria-pressed',x===btn));
+  };
+});
+player.addEventListener('play',()=>{player.playbackRate=playbackRate});
+
+el('loopBtn').onclick=()=>{
+  player.loop=!player.loop;
+  el('loopBtn').setAttribute('aria-pressed',player.loop);
+  el('loopBtn').textContent=player.loop?'单题循环：开':'单题循环：关';
+};
+
+document.querySelectorAll('.modes button').forEach(btn=>{
+  btn.onclick=()=>{
+    const m=btn.dataset.mode;
+    document.body.classList.remove('mask-en','mask-cn');
+    if(m!=='both')document.body.classList.add(m);
+    document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===btn));
+    document.querySelectorAll('.reveal').forEach(x=>x.classList.remove('reveal'));
+  };
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowLeft'&&current>0)show(current-1);
+  else if(e.key==='ArrowRight'&&current<items.length-1)show(current+1);
+  else if(e.code==='Space'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='AUDIO'){
+    e.preventDefault();
+    if(player.paused)player.play(); else player.pause();
+  }
+});
+
+el('question').onclick=e=>{
+  const w=e.target.closest('.w');
+  if(w)speakWord(w.dataset.w,w.textContent,1.0,w);
+};
+el('wbReplay').onclick=()=>{if(lastWordKey)speakWord(lastWordKey,lastWordText,1.0,null);};
+el('wbSlow').onclick=()=>{if(lastWordKey)speakWord(lastWordKey,lastWordText,0.8,null);};
+el('wbClose').onclick=()=>{stopWordAudio();el('wordBar').hidden=true;};
+
+openGroup(group,0);
+</script>
+</body>
+</html>
